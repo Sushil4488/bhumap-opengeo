@@ -1,0 +1,71 @@
+import {inspect,evidence} from '../dist/core.js'
+import assert from 'node:assert/strict'
+const a=[0,0],b=[.001,0],c=[.001,.001],d=[0,.001],poly=r=>({type:'Polygon',coordinates:[r]})
+const good=poly([a,b,c,d,a])
+assert(Math.abs(inspect(good).area-12364.35)<.1)
+assert.equal(inspect(poly([a,d,c,b,a])).area,inspect(good).area)
+assert.equal(inspect({type:'FeatureCollection',features:[{type:'Feature',geometry:good}]}).area,inspect(good).area)
+for(const x of [null,{},poly([a,b,c,d]),poly([a,b,b,d,a]),poly([a,c,b,d,a]),poly([a,[181,20],d,a]),poly([a,[0,91],b,a]),poly([a,b,[.0005,0],d,a]),poly([a,b,['1',2],a]),{...good,coordinates:[[],[]]},{...good,crs:{}},poly([a,b,[1,1],a])])assert.throws(()=>inspect(x))
+assert(evidence({stage:'draft'}).length===5)
+assert(evidence({published:'2026-02-30'}).some(s=>s.includes('published')))
+assert(evidence({stage:'approved',published:'2025-02-20',checked:'2025-01-20'}).some(s=>s.includes('precedes')))
+assert.deepEqual(evidence({stage:'notified',authority:'Example',source:'https://example.org',published:'2025-01-20',checked:'2025-01-21'}),[])
+console.log('19 assertions passed')
+import {review} from '../dist/core.js'
+
+const r={caseId:'Demo',scope:'Example A',authority:'Example',events:
+ ['draft','approved','dated','notified'].map((stage,i)=>({stage,date:'2018-0'+(i+2)+'-10',source:'https://example.org/doc',ref:'Test '+i}))}
+const run=(events)=>review([{...r,events}]).issues.join(' ')
+assert.equal(run(r.events),'')
+assert.match(run(r.events.slice(0,3)),/Final publication missing/)
+const add=x=>run([...r.events,{...r.events[3],...x}])
+assert.match(add({date:'2018-04-01'}),/Unexpected/)
+assert.match(add({date:'2018-05-15'}),/different dates/)
+assert.match(add({ref:'Another'}),/different references/)
+assert.match(add({source:'http://example.com'}),/HTTPS/)
+assert.throws(()=>add({date:'2018-02-30'}))
+assert.throws(()=>add({stage:'complete'}))
+assert.throws(()=>review([r,{...r,scope:'Other'}]))
+assert.throws(()=>review([]))
+assert.equal(review([r]).verified,false)
+console.log('11 planning assertions passed')
+import {compare} from '../dist/core.js'
+const A={authority:'Office',scope:'Plot 1',road:'R',date:'2020-01-01',stage:'notified',land:'Residential',ref:'ABC',width:9,unit:'m',source:'https://example.org'}
+const B={...A,date:'2022-02-02',stage:'draft',width:12,ref:'DEF'}
+const cmp=patch=>compare(A,{...B,...patch})
+assert.equal(cmp({}).deltaMetres,3)
+assert.equal(cmp({unit:'ft',width:30}).deltaMetres,.144)
+assert.throws(()=>cmp({authority:'Other'}))
+assert.throws(()=>cmp({scope:'Plot 10'}))
+assert.throws(()=>cmp({date:'2019-01-01'}))
+assert.throws(()=>cmp({date:'2022-02-29'}))
+assert.throws(()=>cmp({width:-5}))
+assert.throws(()=>cmp({unit:'km'}))
+assert.equal(cmp({road:'X'}).deltaMetres,null)
+assert.equal(cmp({width:undefined}).deltaMetres,null)
+assert.equal(cmp({land:' residential '}).rows[1][3],'Same')
+assert.equal(cmp({land:''}).rows[1][3],'Missing')
+assert.match(cmp({ref:'ABC'}).warnings.join(),/conflict/)
+assert.match(cmp({source:''}).warnings.join(),/HTTPS/)
+assert.equal(cmp({}).verified,false)
+console.log('15 comparison assertions passed')
+import {matchLocality as match} from '../dist/core.js'
+const east={id:'E',name:'Nayapur',district:'East',tahasil:'A',aliases:['ନୟାପୁର']}
+const west={...east,id:'W',district:'West',tahasil:'B'}
+const od={...east,name:'ନୟାପୁର'},dir=[east,west]
+assert.equal(match(east,od,dir).status,'Shared directory candidate')
+assert.equal(match({name:east.name},{name:od.name},dir).status,'Ambiguous village')
+assert.equal(match(east,west,dir).status,'Check jurisdiction')
+assert.equal(match(east,{...east,tahasil:'B'},dir).status,'Check jurisdiction')
+assert.equal(match(east,od).status,'No shared entry established')
+assert.equal(match(east,{name:'Nayapurr'}).status,'Possible spelling variant')
+assert.equal(match(east,{name:'Naya Pur'}).status,'Possible spelling variant')
+assert.equal(match(east,{name:' NAYAPUR '}).status,'Same wording only')
+assert.throws(()=>match(east,od,[east,east]))
+assert.throws(()=>match({name:''},od))
+assert.throws(()=>match(east,od,[{...east,aliases:'x'}]))
+assert.equal(match(east,od,dir).verified,false)
+assert.equal(match(east,{name:'Nayapur 2'},dir).right.length,0)
+assert.equal(match(east,{...od,district:'South'},dir).right.length,0)
+assert.equal(match(east,od,dir).issues.length,0)
+console.log('15 locality assertions passed')
