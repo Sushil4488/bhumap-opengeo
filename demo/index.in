@@ -1,0 +1,58 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-HASH'; base-uri 'none'; form-action 'none'">
+<title>BhuMap OpenGeo · Developer trial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f2;color:#153640;font:16px/1.5 system-ui}
+header{background:#102a37;color:white;display:flex;align-items:center;justify-content:space-between;padding:18px max(4%,calc((100% - 1080px)/2))}header b{font-size:19px}header span{color:#70deca}small{font:bold 11px/1.5 system-ui;letter-spacing:1.2px}
+main{max-width:1080px;width:92%;margin:28px auto}h1{font:normal clamp(32px,5vw,52px) Georgia;margin:8px 0}p{margin:8px 0 18px;color:#43616b}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 14px}button{border:none;color:#19404c;border-radius:9px;background:#dfeae7;padding:12px 14px;cursor:pointer;min-height:44px;font:600 14px system-ui}button[aria-pressed=true],#run{background:#067566;color:white}button:focus-visible,textarea:focus-visible{outline:3px solid #c67335}
+article{display:grid;grid-template-columns:1fr 1fr;gap:12px}section{border-radius:18px;min-width:0;background:white;padding:21px;border:1px solid #d8e2df}
+section+section{background:#112f3d;color:#eef8fc}section+section small{color:#76d9c3}
+textarea,pre{width:100%;font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}textarea{height:282px;resize:vertical;display:block;margin:14px 0;background:#f6f8f7;color:#143c42;border:1px solid #d4e3e1;border-radius:8px;padding:12px}pre{max-height:325px;overflow:auto;color:#d0ebe8}h2{font-size:20px;overflow-wrap:anywhere;margin:12px 0}footer{font-size:14px;padding:18px 0;color:#47616c}
+@media(max-width:720px){article{grid-template-columns:1fr}section{padding:15px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{padding:9px 4px}textarea{height:210px;font-size:16px}header small{letter-spacing:0}header b{font-size:16px}main{margin:16px auto}}
+</style>
+<header><b>BhuMap <span>OpenGeo</span></b><small>MIT · 1.0</small></header>
+<main><small>DEVELOPER TRIAL / OFFLINE</small><h1>Test a planning record</h1>
+<p>Six functions, fictional inputs. Edit a JSON argument list and inspect the result on this device.</p>
+<nav aria-label="Examples"></nav>
+<article><section><small id=name></small><p id=hint></p>
+<textarea id=args aria-label="JSON arguments" spellcheck=false></textarea>
+<button id=run>Run check →</button> <button id=reset>Reset example</button></section>
+<section id=panel aria-live=polite><small>FUNCTION OUTPUT</small><h2 id=status></h2><pre id=out tabindex=0></pre></section></article>
+<footer>Use test data only. Switching examples replaces edits. No official records are queried. Results cannot establish ownership, current zoning or construction status.<details><summary>MIT licence · BhuMap AI</summary><pre>LICENSETEXT</pre></details></footer></main>
+<script>
+/*CORE*/
+const $=id=>document.getElementById(id)
+const plan={authority:'Demo office',scope:'East',stage:'notified',date:'2024-01-02',ref:'A',source:'https://example.org/a',road:'D1',unit:'m',width:9}
+const next={...plan,stage:'draft',ref:'B',date:'2025-03-04',width:12,source:'https://example.org/b'}
+const east={id:'A',name:'Nayapur',aliases:['ନୟାପୁର'],district:'East',tahasil:'One'}
+const examples=[
+['Road width',compare,[plan,next],'Change the later width from 12 to 15. Watch the difference and the draft warning.',r=>r.deltaMetres==null?'Width comparison unavailable':'Recorded difference · '+r.deltaMetres+' m'],
+['Plot suffix',findSheets,[[{names:['Demo East'],number:1,cdp:'Trial',scope:'East',plots:['2(p)'],khata:'K9',map:'https://example.org/map',gazette:'https://example.org/notice'}],'Demo East','','K9','2'],'Change the last argument from "2" to "2(p)".',r=>r.rows[0]?.scope||'No matching sheet'],
+['Village names',matchLocality,[{name:'Nayapur'},{name:'ନୟାପୁର'},[east,{...east,id:'B',district:'West',tahasil:'Two'}]],'Try adding "district": "East" to both input names. The supplied directory has two villages.',r=>r.status],
+['Plot area',inspect,[{type:'Polygon',coordinates:[[[85.82,20.27],[85.8202,20.27],[85.8202,20.2702],[85.82,20.2702],[85.82,20.27]]]}],'Remove the last coordinate pair to test an open outline. Coordinates use longitude first.',r=>'Approx. '+r.area.toFixed(2)+' m²'],
+['Evidence',evidence,[{stage:'draft',authority:'Demo Office',published:'2025-01-01',checked:'2024-12-01'}],'Check the review date and missing source. No URL is fetched.',r=>r.length+' review notes'],
+['Timeline',review,[[{caseId:'Example',authority:'Demo office',scope:'East',events:[next]}]],'This case has a draft only. Check what evidence is missing.',r=>r.issues.length+' timeline notes']
+]
+let current=0
+function run(){
+ $('out').textContent=''
+ try{
+ const args=JSON.parse($('args').value),[,fn,original,,headline]=examples[current]
+ if(!Array.isArray(args)||args.length!==original.length)throw Error('Keep '+original.length+' arguments in the array.')
+ const result=fn(...args)
+ $('status').textContent=headline(result);$('out').textContent=JSON.stringify(result,null,2)
+ }catch(e){$('status').textContent='Check input';$('out').textContent=e instanceof SyntaxError?'Invalid JSON. Check brackets, commas and quotes.':e.message}
+}
+function select(i){
+ current=i
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ const [,fn,args,hint]=examples[i]
+ $('name').textContent=fn.name+'(…args)';$('hint').textContent=hint
+ $('args').value=JSON.stringify(args,null,2);run()
+}
+examples.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>select(i);document.querySelector('nav').append(b)})
+$('args').oninput=()=>{$('out').textContent='';$('status').textContent='Run again to refresh'}
+$('run').onclick=()=>{run();$('panel').scrollIntoView({block:'nearest'})}
+$('reset').onclick=()=>select(current)
+select(0)
+</script></html>
