@@ -1,5 +1,5 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-xXw10Bg0pTypL4qhTRKe0aSDFDMYZTsH72ZvEBR75fA='; base-uri 'none'; form-action 'none'">
-<title>BhuMap OpenGeo · Developer trial</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-xqrQh0nxICEJDDEjZ61RkwY5YIdXxdo0Y9265g0pUMI='; base-uri 'none'; form-action 'none'">
+<title>BhuMap OpenGeo · Boundary tools · 1.5 RC2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f2;color:#153640;font:16px/1.5 system-ui}
 header{background:#102a37;color:white;display:flex;align-items:center;justify-content:space-between;padding:18px max(4%,calc((100% - 1080px)/2))}header b{font-size:19px}header span{color:#70deca}small{font:bold 11px/1.5 system-ui;letter-spacing:1.2px}
@@ -10,15 +10,51 @@ section+section{background:#112f3d;color:#eef8fc}section+section small{color:#76
 textarea,pre{width:100%;font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}textarea{height:282px;resize:vertical;display:block;margin:14px 0;background:#f6f8f7;color:#143c42;border:1px solid #d4e3e1;border-radius:8px;padding:12px}pre{max-height:325px;overflow:auto;color:#d0ebe8}h2{font-size:20px;overflow-wrap:anywhere;margin:12px 0}footer{font-size:14px;padding:18px 0;color:#47616c}
 @media(max-width:720px){article{grid-template-columns:1fr}section{padding:15px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{padding:9px 4px}textarea{height:210px;font-size:16px}header small{letter-spacing:0}header b{font-size:16px}main{margin:16px auto}}
 </style>
-<header><b>BhuMap <span>OpenGeo</span></b><small>MIT · 1.0</small></header>
-<main><small>DEVELOPER TRIAL / OFFLINE</small><h1>Test a planning record</h1>
-<p>Six functions, fictional inputs. Try a planning scenario or edit the example data. All calculations run in your browser.</p>
+<style>
+main{max-width:760px;margin:auto;padding:20px 16px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0}nav button{min-width:0;font-size:13px;padding:10px 1px;letter-spacing:0}h1{font:normal clamp(27px,5vw,39px)/1.15 Georgia;margin:9px 0}#card{padding:20px;border-radius:19px;background:#102c3b;color:white}#card p{color:#e2eded;margin:8px 0}#card small{color:#77deca}#answer{font:bold 28px/1.2 system-ui;margin:10px 0}#card label{display:block;margin:10px 0}#card input,select{font:inherit;width:100%;min-width:0;padding:9px;border-radius:8px;border:1px solid #b1cac4;background:white;color:#153640}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}#card i{display:block;height:17px;background:#72d8c4;margin:7px 0 13px;border-radius:3px}#card i:last-child{background:repeating-linear-gradient(115deg,#eeac80 0 6px,#ca8054 6px 9px)}#card button{background:#a0efdc;color:#102c3b;margin-top:10px}summary{cursor:pointer;font-weight:600;padding:14px 0}article{display:block}section{margin-bottom:10px}footer{font-size:13px}header{padding:16px}#card svg{display:block;width:100%;max-height:158px}#card input[type=range]{padding:0;accent-color:#78dfc8}#card strong{color:#ffd0a7}button{white-space:normal}#card p,footer{overflow-wrap:anywhere}
+</style>
+<style>
+body{background:#f7f6ef}#home, #legacy{max-width:680px;width:94%;margin:0 auto;padding:15px 6px}#home{padding-bottom:0}#home button{padding:10px 12px}#home select,#home input{font:inherit;background:white;border:1px solid #c7d5cf;color:#143341;padding:9px;border-radius:9px;min-width:0;width:100%}#home #lng{width:auto;font-size:14px}#home h1{margin:14px 0;font:600 25px/1.35 system-ui}#home p{font-size:15px;margin:9px 0}.spread{display:flex;align-items:center;justify-content:space-between;gap:6px}#modes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}#modes button{font-size:14px;padding:8px 2px}#home section{padding:16px;margin:0;background:white;color:#133744;border:1px solid #d5ded7;box-shadow:0 5px 16px #123b3610}#home small{color:#196857}#home b{font-size:22px}#home svg{display:block;width:100%;border-radius:12px;background:#e6ede1;margin:12px 0}#home .note{background:#fff0da;color:#754116;padding:12px;border-radius:9px}#home .line{padding:12px 0;border-bottom:1px solid #e6ece7}#home .go{background:#123645;color:#fff;width:100%;margin-top:14px}#home .track{height:12px;background:#edf0ed;margin:9px 0 16px;border-radius:4px;overflow:hidden}#home i{display:block;background:#148474;height:100%}#home label{font-weight:600;font-size:14px}#home input{margin-top:6px;font-weight:400}#home .pair{align-items:end}#legacy main{width:100%;padding:0}#legacy summary{color:#15584f}#home .fine{font-size:13px}#home output{font-weight:bold}
+</style>
+<header><b>BhuMap <span>OpenGeo</span></b><small>DEMO · 1.5 RC2</small></header>
+<div id=home>
+<div class=spread><small>ODISHA / DEMO</small><select aria-label="Language" id=lng><option>हिन्दी</option><option>English</option><option>ଓଡ଼ିଆ</option></select></div>
+<h1 id=hero></h1><div id=modes></div>
+<section id=geo><div class=spread><b id=title12></b><div><button id=minus aria-label="Zoom out">−</button> <button id=plus aria-label="Zoom in">+</button></div></div>
+<p id=help></p><svg id=map12 viewBox="0 0 340 210"></svg><div class=spread id=choices></div>
+<div id=area12 class="line spread" aria-live=polite></div><style>#home #editor13{margin-top:12px;background:#f2f6ef;padding:12px;border-radius:12px}#home #editor13 input{accent-color:#086f64;display:block;padding:0;height:32px;margin:0 0 6px}#home #editor13 label{display:block}#editor13 output{float:right}#save13{display:block;border-radius:9px;background:#076854;color:white;text-decoration:none;font-weight:600;padding:11px;text-align:center;font-size:14px}#editor13 .spread{flex-wrap:wrap}#home #editTitle{font-size:17px;margin:0 0 12px}</style>
+<div id=editor13><h2 id=editTitle></h2>
+<label><span id=width13></span><output id=size0></output><input id=slider0 type=range min=50 max=100 step=1></label>
+<label><span id=height13></span><output id=size1></output><input id=slider1 type=range min=50 max=100 step=1></label>
+<div class=spread><button id=reset13></button><a id=save13 download></a></div><p class=fine id=hint13></p></div><p id=xy class=fine></p><button id=send12 class=go></button></section>
+<section id=convert hidden><b id=calcTitle></b><p id=origin></p><div class=pair><label><span id=quantity></span><input type=number min=0 step=any inputmode=decimal id=qty></label><label><span id=measure></span><select id=unit12><option>m²</option><option>sq ft</option><option>Decimal</option><option>Acre</option></select></label></div><div id=converted aria-live=polite></div><p class=fine>1 acre = 100 decimal = 43,560 sq ft</p><button class=go id=restore></button></section>
+<section id=docs12 hidden><b id=dtitle></b><p id=dhelp></p><div class=pair><label><span id=early></span><input type=number inputmode=decimal min=.01 max=1000 step=.01 value=9 id=first12></label><label><span id=late></span><input type=number inputmode=decimal min=.01 max=1000 step=.01 value=15 id=last12></label></div><div id=diff12 aria-live=polite></div><p class=note id=warn></p><button id=reset12></button></section>
+<style>#modes{grid-template-columns:repeat(2,1fr)}#res14{overflow-wrap:anywhere}#res14 small{display:block;margin:12px 0}#res14 svg{max-height:260px}#import14 .pair{margin:10px 0}#home #pick14{margin:0;background:#08695d}#home #clear14{width:100%}</style>
+<section hidden id=import14><b id=head14></b><p id=local14></p>
+<input hidden id=file14 type=file accept=".json,.geojson,application/json,application/geo+json"><button id=pick14 class=go></button>
+<div class=pair><button id=demo14></button><button id=bad14></button></div>
+<div id=res14 aria-live=polite></div><button hidden id=clear14></button>
+<p id=spec14 class=fine></p><p class=fine>WGS84 · [longitude, latitude] · 3–500 · ≤ 1 MB</p></section>
+<style>#modes button:last-child{grid-column:1/-1}#report15 .pair button{overflow-wrap:anywhere}#report15 .pair{margin:10px 0}#report15 svg{max-height:300px}#report15 .pair div{min-width:0;overflow-wrap:anywhere}#report15 .key{display:flex;justify-content:center;gap:12px;font-size:13px;flex-wrap:wrap}#report15 em{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px}#report15 .metric{font-weight:700;font-size:18px}#report15 .summary15{padding:12px;border-radius:10px;background:#e1f2ed}#report15 button{width:100%}#report15 .fname{font-size:13px;overflow-wrap:anywhere}@media print{#legacy,#hero,#modes,#home>.spread,#report15 button,#report15 input,#try15,#instructions15{display:none!important}#report15{break-inside:avoid;print-color-adjust:exact}}</style>
+<section hidden id=report15>
+<b id=title15></b><p id=instructions15></p>
+<div class=pair id=try15><button id=cut15></button><button id=shift15></button></div>
+<div class=pair><div><input hidden type=file id=fa15 accept=".geojson,.json"><button id=a15></button><div id=na15 class=fname></div></div><div><input hidden type=file id=fb15 accept=".geojson,.json"><button id=b15></button><div id=nb15 class=fname></div></div></div>
+<div id=out15 aria-live=polite></div>
+<p id=foot15 class=fine></p><div class=pair><button id=print15></button><button id=clear15></button></div>
+</section>
+<p class=fine id=limit></p></div>
+<aside style="max-width:680px;margin:12px auto;padding:0 5%;font-size:13px"><div style="display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 16px"><a href="https://github.com/Sushil4488/bhumap-opengeo" rel="noreferrer" style="color:#086655;font-weight:bold">Source code ↗</a><a href="https://github.com/Sushil4488/bhumap-opengeo/issues/new?template=bug.md" rel="noreferrer" style="color:#086655;font-weight:bold">Report a problem ↗</a></div>GitHub issues are public. Use fictional inputs only. Keep names, personal records and credentials private.</aside><style>@media print{aside{display:none}}</style><details id=legacy lang=en><summary id=oldtitle></summary>
+<main><small>FICTIONAL EXAMPLES / OFFLINE</small><h1>Record kya kehta hai?</h1>
+Ek check chunein. Result neeche dekhein.
 <nav aria-label="Examples"></nav>
+<div id=card></div>
+<details id=dev><summary>Developer view · JSON &amp; results</summary>
 <article><section><small id=name></small><p id=hint></p>
-<button id=quick style="margin-bottom:6px">Load 15 m example and run</button><textarea id=args aria-label="JSON arguments" spellcheck=false></textarea>
+<button id=quick>Load 15 m example and run</button><textarea id=args aria-label="JSON arguments" spellcheck=false></textarea>
 <button id=run>Run check →</button> <button id=reset>Reset example</button></section>
 <section id=panel aria-live=polite><small>FUNCTION OUTPUT</small><h2 id=status></h2><pre id=out tabindex=0></pre></section></article>
-<footer><div style="display:flex;flex-wrap:wrap;gap:18px;margin:6px 0 16px"><a href="https://github.com/Sushil4488/bhumap-opengeo" rel="noreferrer" style="color:#086655;font-weight:bold">Source code ↗</a><a href="https://github.com/Sushil4488/bhumap-opengeo/issues/new?template=bug.md" rel="noreferrer" style="color:#086655;font-weight:bold">Report a problem ↗</a></div>GitHub issues are public. Never include real land records, personal details or credentials. Use test data only. Switching examples replaces edits. No official records are queried. Results cannot establish ownership, current zoning or construction status.<details><summary>MIT licence · BhuMap AI</summary><pre>MIT License
+</details><footer>Sirf sample data use karein. Developer edits do not update the simple view. Use test data only. Switching examples replaces edits. No official records are queried. Results cannot establish ownership, current zoning or construction status.<details><summary>MIT licence · BhuMap AI</summary><pre>MIT License
 
 Copyright (c) 2026 BhuMap AI
 
@@ -39,7 +75,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-</pre></details></footer></main>
+</pre></details></footer></main></details>
 <script>
 function cross(a, b, c) {
     return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
@@ -325,7 +361,7 @@ const plan={authority:'Demo office',scope:'East',stage:'notified',date:'2024-01-
 const next={...plan,stage:'draft',ref:'B',date:'2025-03-04',width:12,source:'https://example.org/b'}
 const east={id:'A',name:'Nayapur',aliases:['ନୟାପୁର'],district:'East',tahasil:'One'}
 const examples=[
-['Road width',compare,[plan,next],'Compare an earlier 9 m record with a draft. A wider proposal does not prove construction.',r=>r.deltaMetres==null?'Width comparison unavailable':'Recorded difference · '+r.deltaMetres+' m'],
+['Road width',compare,[plan,next],'Change the later width from 12 to 15. Watch the difference and the draft warning.',r=>r.deltaMetres==null?'Width comparison unavailable':'Recorded difference · '+r.deltaMetres+' m'],
 ['Plot suffix',findSheets,[[{names:['Demo East'],number:1,cdp:'Trial',scope:'East',plots:['2(p)'],khata:'K9',map:'https://example.org/map',gazette:'https://example.org/notice'}],'Demo East','','K9','2'],'Change the last argument from "2" to "2(p)".',r=>r.rows[0]?.scope||'No matching sheet'],
 ['Village names',matchLocality,[{name:'Nayapur'},{name:'ନୟାପୁର'},[east,{...east,id:'B',district:'West',tahasil:'Two'}]],'Try adding "district": "East" to both input names. The supplied directory has two villages.',r=>r.status],
 ['Plot area',inspect,[{type:'Polygon',coordinates:[[[85.82,20.27],[85.8202,20.27],[85.8202,20.2702],[85.82,20.2702],[85.82,20.27]]]}],'Remove the last coordinate pair to test an open outline. Coordinates use longitude first.',r=>'Approx. '+r.area.toFixed(2)+' m²'],
@@ -344,21 +380,239 @@ function run(){
 }
 function select(i){
  current=i
- $('quick').hidden=i!==0
+ $("quick").hidden=i!==0
  document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  const [,fn,args,hint]=examples[i]
  $('name').textContent=fn.name+'(…args)';$('hint').textContent=hint
- $('args').value=JSON.stringify(args,null,2);run()
+ $('args').value=JSON.stringify(args,null,2);run();simple(i)
 }
 examples.forEach(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>select(i);document.querySelector('nav').append(b)})
 $('args').oninput=()=>{$('out').textContent='';$('status').textContent='Run again to refresh'}
 $('run').onclick=()=>{run();$('panel').scrollIntoView({block:'nearest'})}
-$('quick').onclick=()=>{
- const sample=JSON.parse(JSON.stringify(examples[0][2]))
- sample[1].width=15
- $('args').value=JSON.stringify(sample,null,2)
- $('run').click()
-}
+$('quick').onclick=()=>{$('oldw').value='9';$('neww').value='15';$('neww').oninput();$('run').click()}
 $('reset').onclick=()=>select(current)
+const card=$('card')
+function simple(i){
+ $('dev').open=false
+ const [,fn,args]=examples[i],r=fn(...args)
+ const show=(title,body)=>card.innerHTML='<small>EXAMPLE 0'+(i+1)+' / 06</small><div id=answer aria-live=polite>'+title+'</div>'+body
+ if(!i){
+ show('','<div class=pair><label>Purana record (m)<input id=oldw inputmode=decimal type=number step=.01 min=.01 max=1000 value=9></label><label>Naya draft (m)<input id=neww inputmode=decimal type=number step=.01 min=.01 max=1000 value=15></label></div><div id=bars></div><p id=explain></p><strong>Draft ek sujhaav hai.</strong><p>Isse approval ya ground par road ki asli chaudai confirm nahi hoti.</p><button id=change>12 m draft dekhein</button>')
+ function calc(){
+ let a=$('oldw'),b=$('neww')
+ if(!a.value||!b.value||!a.validity.valid||!b.validity.valid){$('answer').textContent='0.01 se 1000 m tak bharein';$('bars').textContent=$('explain').textContent=$('args').value=$('out').textContent='';$('status').textContent='Check input';return}
+ let x=+a.value,y=+b.value,m=Math.max(x,y),pair=[{...plan,width:x},{...next,width:y}],d=+compare(...pair).deltaMetres.toFixed(2)
+ $('args').value=JSON.stringify(pair,null,2);run()
+ $('answer').textContent=d===0?'Dono barabar hain':Math.abs(d)+' m '+(d>0?'zyada':'kam')+' proposed'
+ $('bars').innerHTML='Record · '+x+' m<i style="width:'+x/m*100+'%"></i>Draft · '+y+' m<i style="width:'+y/m*100+'%"></i>'
+ $('explain').textContent='Dono ke beech ka farq '+Math.abs(d)+' metre hai.'
+ $('change').textContent=(y===12?15:12)+' m draft dekhein'
+ }
+ $('oldw').oninput=$('neww').oninput=calc;$('change').onclick=()=>{$('neww').value=+$('neww').value===12?15:12;calc()};calc()
+ }else if(i===3){
+ show('Plot ka area','<svg viewBox="0 0 300 150" aria-label="Fictional plot outline"><defs><pattern id=g width=15 height=15 patternUnits="userSpaceOnUse"><path d="M0 15V0H15" fill="none" stroke="#41606e"/></pattern></defs><rect width="300" height="150" fill="url(#g)"/><g transform="rotate(-11 150 75)"><rect x=98 y=20 width=104 height=110 fill="#24796f" stroke="#88efce" stroke-width=3/><text x=150 y=81 fill="white" text-anchor="middle">Plot A</text></g></svg><p>Sample boundary ka approximate area</p><select id=units aria-label="Area unit"><option>m²</option><option>sq ft</option><option>acre</option><option>decimal</option></select><p>Yeh sirf illustration hai. Official survey map nahi hai.</p>')
+ $('units').onchange=()=>{let u=$('units');$('answer').textContent='≈ '+(r.area/[1,.09290304,4046.8564224,40.468564224][u.selectedIndex]).toFixed(u.selectedIndex===2?5:2)+' '+u.value};$('units').onchange()
+ }else{
+ let data={1:['2 aur 2(p) alag likhe hain','Listing mein plot 2 hai. Sheet mein 2(p) hai. “(p)” hataane se plot ke hisse ki jaankari kho sakti hai.','Original sheet par poora plot number aur khata milayein.'],2:['Nayapur ke 2 matches','Nayapur aur ନୟାପୁର ke liye sample list mein East aur West dono districts milte hain.','Sirf naam se gaon select na karein. District aur tahasil bhi dekhein.'],4:[r.length+' baatein check karein','Yeh draft hai. Source link missing hai. Check karne ki date document publish hone se pehle ki hai.','Original document aur verification date dobara check karein.'],5:[r.issues?.length+' timeline alerts','Sample mein sirf draft mila. Approval aur notification ki entries nahi mili.','Is record se final approval confirm nahi hota.']}[i]
+ show(data[0],'<p>'+data[1]+'</p><strong>'+data[2]+'</strong><br><button id=more>Agla example →</button>');$('more').onclick=()=>select((i+1)%6)
+ }
+}
 select(0)
+;(()=>{
+let lang=0,mode=0,k=0,z=1,linked=true
+const tr=(...words)=>words[lang],put=(id,...words)=>$(id).textContent=tr(...words),names=['A','B','C'],factors=[1,.09290304,40.468564224,4046.8564224]
+const plots=[[0,0,20,20],[20,0,36,20],[36,0,56,20]].map(([a,b,c,d])=>[[a,b],[c,b],[c,d],[a,d],[a,b]].map(([x,y])=>[+(85.82+x/1e5).toFixed(5),+(20.27+y/1e5).toFixed(5)]))
+const area=()=>inspect({type:'Polygon',coordinates:[plots[k]]}).area
+const fmt=n=>n.toLocaleString('en-IN',{maximumFractionDigits: n<1?7:4})
+const initial=JSON.parse(JSON.stringify(plots)),sizes=plots.map(()=>[100,100])
+function resize13(){
+ const [w,h]=sizes[k], [a,b]=initial[k][0]
+ plots[k]=initial[k].map(([x,y])=>[+(a+(x-a)*w/100).toFixed(8),+(b+(y-b)*h/100).toFixed(8)])
+ linked=true;draw();restore()
+}
+function editor13(){
+ const r=inspect({type:'Polygon',coordinates:[plots[k]]})
+ const dims=[r.points[1][0]-r.points[0][0],r.points[2][1]-r.points[1][1]]
+ put('editTitle','प्लॉट का आकार बदलें','Resize this plot','ପ୍ଲଟ୍ ଆକାର ବଦଳାନ୍ତୁ')
+ put('width13','चौड़ाई','Width','ଓସାର');put('height13','लंबाई','Length','ଲମ୍ବ')
+ put('reset13','मूल आकार','Reset size','ପୂର୍ବ ଆକାର')
+ put('save13','GeoJSON सेव करें','Save GeoJSON','GeoJSON ସେଭ୍ କରନ୍ତୁ')
+ put('hint13','सिर्फ नमूना। बदलाव फ़ाइल बंद करने पर हटेंगे।','Sample only. Edits disappear on close.','କେବଳ ନମୁନା। ବନ୍ଦ କଲେ ପରିବର୍ତ୍ତନ ରହିବ ନାହିଁ।')
+ for(let i=0;i<2;i++){
+  $('slider'+i).value=sizes[k][i]
+  $('size'+i).textContent=dims[i].toFixed(2)+' m · '+sizes[k][i]+'%'
+ }
+ const obj={type:'Feature',properties:{name:'Sample '+names[k],synthetic:true,approx_area_m2:+r.area.toFixed(2),notice:'Fictional geometry for testing only. No cadastral or ownership information.'},geometry:{type:'Polygon',coordinates:[plots[k]]}}
+ $('save13').href='data:application/geo+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(obj,null,2))
+ $('save13').download='OpenGeo-Sample-'+names[k]+'.geojson'
+}
+for(let i=0;i<2;i++)$('slider'+i).oninput=e=>{sizes[k][i]=Number(e.target.value);resize13()}
+$('reset13').onclick=()=>{sizes[k]=[100,100];resize13()}
+
+function draw(){editor13();
+ let proj=([x,y])=>[21+(x-85.82)*530000,137-(y-20.27)*565000],pts=plots.map(r=>r.map(proj)),cx=(pts[k][0][0]+pts[k][1][0])/2
+ $('map12').setAttribute('viewBox',z===1?'0 0 340 210':(cx-170/z)+' '+(81-105/z)+' '+340/z+' '+210/z)
+ $('map12').innerHTML='<defs><pattern id=mesh width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" fill="none" stroke="#cad8ce"/></pattern></defs><rect x="-200" width="800" height="240" fill="url(#mesh)"/><path d="M-100 169H450" stroke="#96aba8" stroke-width="36"/><path d="M-100 169H450" stroke="white" stroke-dasharray="13 7" stroke-width="2"/><text x="170" y="203" text-anchor="middle" font-size="11">D1 · '+tr('काल्पनिक सड़क','Fictional road','କଳ୍ପିତ ରାସ୍ତା')+'</text><text x="292" y="17" font-size="13">N ↑</text>'+pts.map((r,i)=>'<g style="cursor:pointer"><polygon points="'+r.join(' ')+'" fill="'+(i===k?'#116d62':'#faf9ef')+'" stroke="#284e4a" stroke-width="1.5"/><text x="'+((r[0][0]+r[1][0])/2)+'" y="87" text-anchor="middle" fill="'+(i===k?'white':'#214644')+'" font-weight="bold">'+names[i]+'</text></g>').join('')
+ $('choices').innerHTML=''
+ names.forEach((n,i)=>{let btn=document.createElement('button');btn.textContent=tr('प्लॉट ','Plot ','ପ୍ଲଟ୍ ')+n;btn.setAttribute('aria-pressed',k===i);btn.onclick=$('map12').querySelectorAll('g')[i].onclick=()=>{k=i;draw()};$('choices').append(btn)})
+ $('minus').disabled=z===1;$('plus').disabled=z===2
+ $('area12').innerHTML='<strong>'+names[k]+' · '+tr('क्षेत्रफल','Area','କ୍ଷେତ୍ରଫଳ')+'</strong><b>≈ '+area().toFixed(2)+' m²</b>'
+ $('xy').textContent=tr('दक्षिण-पश्चिम कोना','SW corner','ଦକ୍ଷିଣ ପଶ୍ଚିମ କୋଣ')+' · '+plots[k][0][1]+'° N, '+plots[k][0][0]+'° E'
+}
+function convert(){
+ const q=$('qty'),a=linked?area():q.valueAsNumber*factors[$('unit12').selectedIndex]
+ $('origin').textContent=linked?tr('नक्शे से अनुमान · ','Estimate from map · ','ମାନଚିତ୍ରରୁ ଆକଳନ · ')+names[k]:tr('आपका उदाहरण','Manual example','ଆପଣଙ୍କ ଉଦାହରଣ')
+ $('converted').innerHTML=!(a>=.0001&&a<=1e12)?tr('0.0001 से 10¹² m² तक','Use 0.0001 to 10¹² m²','0.0001 ରୁ 10¹² m²') :factors.map((f,i)=>'<div class="spread line">'+$('unit12').options[i].text+'<output>'+(a/f<1e-7?(a/f).toExponential(4):fmt(a/f))+'</output></div>').join('')
+}
+function restore(){linked=true;$('unit12').selectedIndex=0;$('qty').value=area().toFixed(6);convert()}
+function diff(){
+ const [a,b]=[$('first12'),$('last12')],x=a.valueAsNumber,y=b.valueAsNumber
+ if(!a.value||!b.value||!a.validity.valid||!b.validity.valid){put('diff12','0.01 से 1000 m तक भरें','Enter 0.01 to 1000 m','0.01 ରୁ 1000 m ଲେଖନ୍ତୁ');return}
+ let d=compare({...plan,width:x},{...next,width:y}).deltaMetres
+ $('diff12').innerHTML=[x,y].map((v,i)=>'<p>'+$(i?'late':'early').textContent+' · '+v+' m</p><div class=track><i style="width:'+100*v/Math.max(x,y)+'%;background:'+(i?'#ce7742':'#148474')+'"></i></div>').join('')+'<b>'+(!d?tr('चौड़ाई बराबर है','Equal widths','ସମାନ ଓସାର'):Math.abs(d)+' m '+(d>0?tr('ज़्यादा प्रस्तावित','wider in draft','ଅଧିକ ପ୍ରସ୍ତାବିତ'):tr('कम प्रस्तावित','narrower in draft','କମ୍ ପ୍ରସ୍ତାବିତ')))+'</b>'
+}
+function page(m){
+ 
+ $('limit').hidden=m>=3;mode=m;['geo','convert','docs12','import14','report15'].forEach((id,i)=>{$(id).hidden=i!==m;$('modes').children[i].setAttribute('aria-pressed',i===m)})
+ if(linked){$('qty').value=Number((area()/factors[$('unit12').selectedIndex]).toFixed(9));convert()}
+}
+function render(){
+ document.documentElement.lang=['hi','en','or'][lang]
+ put('hero','प्लॉट चुनें और नाप देखें','Explore a sample plot','ପ୍ଲଟ୍ ବାଛି ମାପ ଦେଖନ୍ତୁ')
+ $('modes').innerHTML=''
+ tr(['नक्शा','क्षेत्रफल','दस्तावेज़'],['Map','Area','Records'],['ମାନଚିତ୍ର','କ୍ଷେତ୍ରଫଳ','ଦଲିଲ']).concat('GeoJSON',tr('दो सीमाएँ मिलाएँ','Compare boundaries','ସୀମା ତୁଳନା')).forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>page(i);$('modes').append(b)})
+ put('title12','नमूना नक्शा','Sample map','ନମୁନା ମାନଚିତ୍ର')
+ put('help','A, B या C पर टैप करें।','Tap A, B or C to see its area.','A, B କିମ୍ବା C ଉପରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।')
+ put('send12','दूसरी इकाइयों में देखें →','Convert this area →','ଅନ୍ୟ ଏକକରେ ଦେଖନ୍ତୁ →')
+ put('calcTitle','ज़मीन का क्षेत्रफल','Land area converter','ଜମିର କ୍ଷେତ୍ରଫଳ')
+ put('quantity','माप','Value','ମାପ');put('measure','इकाई','Input unit','ଏକକ')
+ put('restore','चुने हुए प्लॉट का माप लें','Use selected plot','ବଛା ପ୍ଲଟ୍‌ର ମାପ ନିଅନ୍ତୁ')
+ put('dtitle','सड़क की चौड़ाई','Road width comparison','ରାସ୍ତାର ଓସାର')
+ put('dhelp','D1 के दो काल्पनिक रिकॉर्ड। माप बदलकर देखें।','Two sample records for D1. Edit either width.','D1 ର ଦୁଇଟି କଳ୍ପିତ ରେକର୍ଡ। ମାପ ବଦଳାନ୍ତୁ।')
+ put('early','पुराना रिकॉर्ड (m)','Earlier record (m)','ପୁରୁଣା ରେକର୍ଡ (m)');put('late','नया ड्राफ्ट (m)','New draft (m)','ନୂଆ ଚିଠା (m)')
+ put('warn','सावधान · ड्राफ्ट सिर्फ प्रस्ताव है। इससे मंज़ूरी या सड़क की असली चौड़ाई तय नहीं होती।','Caution · A draft is a proposal. It confirms neither approval nor actual road width.','ସତର୍କତା · ଚିଠା କେବଳ ଏକ ପ୍ରସ୍ତାବ। ଏଥିରୁ ଅନୁମୋଦନ କିମ୍ବା ରାସ୍ତାର ପ୍ରକୃତ ଓସାର ଜଣାପଡ଼େ ନାହିଁ।')
+ put('reset12','फिर से 9 और 15 m','Reset to 9 and 15 m','ପୁଣି 9 ଓ 15 m')
+ put('limit','सभी प्लॉट काल्पनिक हैं। यह सरकारी नक्शा या मालिकाना हक का प्रमाण नहीं है।','Fictional plots only. No official map or ownership verification.','ସମସ୍ତ ପ୍ଲଟ୍ କଳ୍ପିତ। ଏହା ସରକାରୀ ମାନଚିତ୍ର କିମ୍ବା ମାଲିକାନା ପ୍ରମାଣ ନୁହେଁ।')
+ put('oldtitle','पहले के 6 टूल · Hinglish / JSON','Original 6 tools · Hinglish / JSON','ପୂର୍ବର ୬ଟି ଟୁଲ୍ · Hinglish / JSON')
+ show15();show14();draw();convert();diff();page(mode)
+}
+$('lng').onchange=()=>{lang=$('lng').selectedIndex;render()}
+$('plus').onclick=()=>{z+=.5;draw()};$('minus').onclick=()=>{z-=.5;draw()}
+$('send12').onclick=()=>{restore();page(1)};$('restore').onclick=restore
+$('qty').oninput=()=>{linked=false;convert()}
+$('unit12').onchange=()=>{
+ if(linked)$('qty').value=Number((area()/factors[$('unit12').selectedIndex]).toFixed(9))
+ convert()
+}
+$('first12').oninput=$('last12').oninput=diff;$('reset12').onclick=()=>{$('first12').value=9;$('last12').value=15;diff()}
+let check14=null,seq14=0
+function show14(){
+ put('head14','प्लॉट की सीमा जाँचें','Check a boundary','ପ୍ଲଟ୍ ସୀମା ଯାଞ୍ଚ')
+ put('local14','फ़ाइल इसी ब्राउज़र में जाँची जाएगी। केवल टेस्ट डेटा चुनें।','Checked on this device. Use test data only.','ଫାଇଲ୍ ଏହି ବ୍ରାଉଜରରେ ଯାଞ୍ଚ ହେବ। କେବଳ ନମୁନା ତଥ୍ୟ ବାଛନ୍ତୁ।')
+ put('pick14','GeoJSON फ़ाइल चुनें','Choose GeoJSON file','GeoJSON ଫାଇଲ୍ ବାଛନ୍ତୁ')
+ put('demo14','चुना प्लॉट जाँचें','Check selected plot','ବଛା ପ୍ଲଟ୍ ଯାଞ୍ଚ')
+ put('bad14','गलती देखें','Try a broken outline','ଭୁଲ୍ ନମୁନା')
+ put('clear14','हटाएँ','Clear','ହଟାନ୍ତୁ')
+ put('spec14','एक छोटा Polygon, बिना छेद। यह स्वामित्व की जाँच नहीं है।','One small polygon without holes. Checks geometry only, not ownership.','ଗୋଟିଏ ଛୋଟ ବହୁଭୁଜ, ଭିତରେ ଛିଦ୍ର ନଥିବ। ମାଲିକାନା ଯାଞ୍ଚ ହୁଏ ନାହିଁ।')
+ const out=$('res14'),c=check14
+ out.replaceChildren();$('clear14').hidden=!c
+ if(!c)return
+ function line(tag,value,cls=''){let el=document.createElement(tag);el.textContent=value;el.className=cls;out.append(el)}
+ line('p',c.name,'fine')
+ if(c.loading){line('p','…');return}
+ if(c.err){
+ const tips=[
+ [/Open outline/,'पहला बिंदु अंत में भी लिखें।','ପ୍ରଥମ ବିନ୍ଦୁଟିକୁ ଶେଷରେ ପୁଣି ଲେଖନ୍ତୁ।'],
+ [/cross|doubles/,'किनारे आपस में कट रहे हैं या वापस मुड़ रहे हैं।','ସୀମା ରେଖାଗୁଡ଼ିକ ପରସ୍ପରକୁ କାଟୁଛନ୍ତି କିମ୍ବା ପଛକୁ ଫେରୁଛନ୍ତି।'],
+ [/Repeated/,'दोहराए गए बिंदु हटाएँ।','ପୁନରାବୃତ୍ତ ବିନ୍ଦୁ ହଟାନ୍ତୁ।'],
+ [/JSON/,'फ़ाइल का JSON जाँचें।','ଫାଇଲ୍‌ର JSON ଯାଞ୍ଚ କରନ୍ତୁ।'],
+ [/1 MB/,'छोटी फ़ाइल चुनें।','ଛୋଟ ଫାଇଲ୍ ବାଛନ୍ତୁ।'],
+ [/range|WGS84/,'निर्देशांक का क्रम और सीमा जाँचें।','ସ୍ଥାନାଙ୍କର କ୍ରମ ଓ ସୀମା ଯାଞ୍ଚ କରନ୍ତୁ।']]
+ const tip=tips.find(x=>x[0].test(c.err))
+ line('b',tr('जाँच पूरी नहीं हुई','Check stopped','ଯାଞ୍ଚ ସମ୍ପୂର୍ଣ୍ଣ ହେଲା ନାହିଁ'))
+ line('p',tr(tip?.[1]||'आकार और बिंदु जाँचें।','',tip?.[2]||'ଆକୃତି ଓ ବିନ୍ଦୁ ଯାଞ୍ଚ କରନ୍ତୁ।')+' '+c.err,'note');return
+ }
+ const {points,area,warnings}=c.result
+ line('small',warnings.length?tr('ध्यान दें','REVIEW','ଧ୍ୟାନ ଦିଅନ୍ତୁ'):tr('सीमा की जाँच सफल','BOUNDARY CHECK PASSED','ସୀମା ଯାଞ୍ଚ ସଫଳ'))
+ const x=points.map(p=>p[0]),y=points.map(p=>p[1]),mid=a=>(Math.min(...a)+Math.max(...a))/2,s=Math.min(252/(Math.max(...x)-Math.min(...x)),147/(Math.max(...y)-Math.min(...y)))
+ const xy=points.map(([a,b])=>[140+(a-mid(x))*s,88-(b-mid(y))*s])
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox','0 0 280 176')
+ svg.innerHTML='<polygon fill="#97d8bf" stroke="#096054" stroke-width="2" points="'+xy.join(' ')+'"/><text x="247" y="18" font-size="12">N ↑</text>'+xy.slice(1,51).map(([a,b])=>'<circle cx="'+a+'" cy="'+b+'" r="3" fill="#143541"/>').join('')
+ out.append(svg);line('b','≈ '+fmt(area)+' m²')
+ line('p',(points.length-1)+tr(' कोने',' corners',' କୋଣ')+' · ≈ '+fmt(area/40.468564224)+' decimal')
+ for(const w of warnings)line('p',w.startsWith('Clockwise')?tr('बिंदु घड़ी की दिशा में हैं। उलटा क्रम बेहतर है।',w,'ବିନ୍ଦୁଗୁଡ଼ିକ ଘଣ୍ଟା କଣ୍ଟା ଦିଗରେ ଅଛି। ଓଲଟା କ୍ରମ ଭଲ।'):tr('भुवनेश्वर के डेमो क्षेत्र के बाहर। स्थान जाँचें।',w,'ଭୁବନେଶ୍ୱର ନମୁନା ଅଞ୍ଚଳ ବାହାରେ। ସ୍ଥାନ ଯାଞ୍ଚ କରନ୍ତୁ।'),'note')
+}
+function validate14(name,obj){
+ try{check14={name,result:inspect(obj)}}catch(e){check14={name,err:e.message}}
+ show14()
+}
+$('pick14').onclick=()=>$('file14').click()
+$('file14').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return
+ const name=f.name,id=++seq14
+ if(f.size>1000000){check14={name,err:'Maximum 1 MB.'};show14();return}
+ check14={name,loading:true};show14()
+ try{const raw=await f.text();if(id!==seq14)return;validate14(name,JSON.parse(raw))}
+ catch{if(id===seq14){check14={name,err:'Unreadable file or invalid JSON.'};show14()}}
+}
+$('clear14').onclick=()=>{seq14++;check14=null;show14()}
+$('demo14').onclick=()=>{seq14++;validate14('Demo · '+names[k],{type:'Polygon',coordinates:[plots[k]]})}
+$('bad14').onclick=()=>{seq14++;validate14('Demo · '+names[k],{type:'Polygon',coordinates:[plots[k].slice(0,-1)]})}
+
+let pair15=[null,null],token15=[0,0]
+function sample15(shift){
+ const a=initial[0],b=a.map(([x,y])=>[+(shift?x+.00008:a[0][0]+(x-a[0][0])*.75).toFixed(8),y])
+ pair15=[a,b].map((ring,i)=>{token15[i]++;return {demo:true,name:'Demo '+(i?'B':'A'),ring,result:inspect({type:'Polygon',coordinates:[ring]})}})
+ show15()
+}
+function show15(){
+ put('title15','दो सीमाओं की तुलना','Compare boundaries','ଦୁଇଟି ସୀମାର ତୁଳନା')
+ put('instructions15','उदाहरण चुनें या A और B में एक-एक टेस्ट फ़ाइल खोलें। दोनों सीमाएँ एक ही पैमाने पर हैं।','Try a sample or open two test files. Both outlines use one scale.','ନମୁନା ବାଛନ୍ତୁ କିମ୍ବା ଦୁଇଟି ପରୀକ୍ଷା ଫାଇଲ୍ ଖୋଲନ୍ତୁ। ଉଭୟ ସୀମା ସମାନ ସ୍କେଲରେ ଅଛି।')
+ put('cut15','छोटा प्लॉट','Smaller plot','ଛୋଟ ପ୍ଲଟ୍');put('shift15','जगह बदली','Shifted plot','ସ୍ଥାନ ବଦଳିଛି')
+ put('a15','A फ़ाइल चुनें','Choose file A','A ଫାଇଲ୍ ବାଛନ୍ତୁ');put('b15','B फ़ाइल चुनें','Choose file B','B ଫାଇଲ୍ ବାଛନ୍ତୁ')
+ put('print15','प्रिंट रिपोर्ट','Print report','ରିପୋର୍ଟ ପ୍ରିଣ୍ଟ');put('clear15','दोनों हटाएँ','Clear both','ଉଭୟ ହଟାନ୍ତୁ')
+ put('foot15','अनुमानित क्षेत्रफल। अंतर B − A है, विवादित ज़मीन का माप नहीं। फ़ाइल आपके डिवाइस पर रहती है।','Approximate areas. B − A is net change, not overlap or disputed land. Files stay on device.','ଆନୁମାନିକ କ୍ଷେତ୍ରଫଳ। B − A ମୋଟ ପରିବର୍ତ୍ତନ, ବିବାଦୀୟ ଜମିର ମାପ ନୁହେଁ। ଫାଇଲ୍ ଡିଭାଇସରେ ରହେ।')
+ const out=$('out15');out.replaceChildren();$('print15').disabled=true
+ const line=(v,c='')=>{let p=document.createElement('p');p.textContent=v;p.className=c;out.append(p)}
+ pair15.forEach((f,i)=>{$(i?'nb15':'na15').textContent=f?.name||'—';if(f?.error)line((i?'B':'A')+' · '+f.error,'note')})
+ if(!pair15.every(f=>f?.result)){line(tr('दोनों फ़ाइलें ज़रूरी हैं।','Two valid files required.','ଦୁଇଟି ବୈଧ ଫାଇଲ୍ ଆବଶ୍ୟକ।')+' WGS84 · 1 Polygon · ≤ 1 MB');return}
+ const [a,b]=pair15,all=a.ring.concat(b.ring),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),low=Math.min(...xs),south=Math.min(...ys),dx=Math.max(...xs)-low,dy=Math.max(...ys)-south
+ if(dx>.2||dy>.2){line(tr('दोनों प्लॉट बहुत दूर हैं। निर्देशांक जाँचें।','Plots too far apart for local comparison. Check coordinates.','ପ୍ଲଟ୍ ଦୁଇଟି ବହୁତ ଦୂରରେ। ସ୍ଥାନାଙ୍କ ଯାଞ୍ଚ କରନ୍ତୁ।'),'note');return}
+ let cos=Math.cos((south+dy/2)*Math.PI/180),scale=Math.min(260/(dx*cos),152/dy)
+ const pts=f=>f.ring.map(([x,y])=>[150+(x-low-dx/2)*cos*scale,94-(y-south-dy/2)*scale].join(',')).join(' ')
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 300 188')
+ svg.innerHTML='<defs><clipPath id="shared15"><polygon points="'+pts(a)+'"/></clipPath></defs><rect width="300" height="188" fill="#f2f4ee"/><polygon fill="#eba46e" points="'+pts(a)+'"/><polygon fill="#66c3bf" points="'+pts(b)+'"/><polygon clip-path="url(#shared15)" fill="#23526a" points="'+pts(b)+'"/><text x="270" y="15" font-size="11">N ↑</text>'
+ out.append(svg)
+ let key=document.createElement('div');key.className='key';['A','B',tr('दोनों','Both','ଉଭୟ')].forEach((label,i)=>{let span=document.createElement('span'),sw=document.createElement('em');sw.style.background=['#eba46e','#66c3bf','#23526a'][i];span.append(sw,label);key.append(span)});out.append(key)
+ const x=a.result.area,y=b.result.area,d=y-x,round=n=>Number(n.toFixed(2)),signed=n=>Math.abs(n)>1e-7&&round(n)===0?(n<0?'−':' +')+'<0.01':(round(n)>0?'+':'')+round(n)
+ line('A  '+x.toFixed(4)+' m²   →   B  '+y.toFixed(4)+' m²','metric')
+ line('B − A  ·  '+signed(d)+' m²  ('+signed(100*d/x)+'%)','summary15')
+ const edges=r=>r.slice(1).map((p,i)=>[p.join(','),r[i].join(',')].sort().join('|')).sort().join(';')
+ line(edges(a.ring)===edges(b.ring)?tr('दोनों सीमाएँ समान हैं।','Identical boundary segments.','ଉଭୟ ସୀମା ସମାନ।'):round(d)===0?tr('क्षेत्रफल लगभग बराबर है, पर किनारों के रिकॉर्ड अलग हैं।','Nearly equal area. Boundary segments differ.','କ୍ଷେତ୍ରଫଳ ପ୍ରାୟ ସମାନ କିନ୍ତୁ ସୀମା ଖଣ୍ଡ ଅଲଗା।'):tr('क्षेत्रफल बदला है। गहरा नीला हिस्सा दोनों में है।','Area changed. Dark blue marks the shared region.','କ୍ଷେତ୍ରଫଳ ବଦଳିଛି। ଗାଢ଼ ନୀଳ ଅଂଶ ଉଭୟରେ ଅଛି।'))
+ pair15.forEach((f,i)=>f.result.warnings.forEach(w=>line((i?'B':'A')+' · '+w,'note')))
+ $('print15').disabled=false
+}
+;['fa15','fb15'].forEach((id,i)=>{
+ $(i?'b15':'a15').onclick=()=>$(id).click()
+ $(id).onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return
+ if(pair15.some(p=>p?.demo))pair15=[null,null]
+ const n=++token15[i],name=f.name;pair15[i]={name};show15()
+ try{
+ if(f.size>1000000)throw Error('Maximum 1 MB.')
+ const raw=await f.text();if(n!==token15[i])return
+ const obj=JSON.parse(raw),result=inspect(obj),geom=obj.type==='FeatureCollection'?obj.features[0].geometry:obj.type==='Feature'?obj.geometry:obj
+ pair15[i]={name,ring:geom.coordinates[0],result}
+ }catch(err){if(n!==token15[i])return;pair15[i]={name,error:err instanceof SyntaxError?'Invalid JSON':err.message}}
+ show15()
+ }
+})
+$('clear15').onclick=()=>{token15[0]++;token15[1]++;pair15=[null,null];show15()}
+$('print15').onclick=()=>window.print()
+$('cut15').onclick=()=>sample15(false);$('shift15').onclick=()=>sample15(true)
+sample15(false)
+
+render()
+})()
 </script></html>
