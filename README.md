@@ -4,7 +4,15 @@
 
 Check plot geometry and planning records locally. Six functions work with supplied data. No runtime package dependencies. All examples are fictional.
 
-## Browser demo
+## Interactive demo 1.5 RC2
+
+[Open the boundary tools](https://sushil4488.github.io/bhumap-opengeo/) or open docs/index.html offline. The TypeScript package remains at 1.0.0.
+
+Choose **English → Compare boundaries → Shifted plot**. The two examples have equal area but different outlines. Orange marks A only, teal marks B only and dark blue marks both. **Smaller plot** shows a 25% decrease. The report uses B minus A and divides by A for percentage change. The overlay does not measure disputed land.
+
+For a file test, resize a fictional plot on the Map tab and save GeoJSON. Open it under GeoJSON to validate it. Use one small, closed WGS84 polygon per file with no holes, longitude first, 3–500 corners and at most 1 MB. Results are approximate. Processing is local. Reports may expose filenames. Use synthetic inputs for public bug reports.
+
+## Original browser demo
 
 Open [the offline lab](dist/BhuMap_OpenGeo_Core_v1.0.html) locally. Change the second road width to 15 and run the check. Expect a 6 m difference. Use fictional records only. The output can repeat any data you paste. No server or Node installation is required for this demo.
 
