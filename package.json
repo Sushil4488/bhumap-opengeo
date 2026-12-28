@@ -11,7 +11,7 @@
   "types": "./dist/core.d.ts",
   "scripts": {
     "build": "tsc src/core.ts --outDir dist --target es2022 --module es2022 --strict --declaration && node scripts/demo.mjs",
-    "test": "node tests/test.mjs && node tests/edge.mjs",
+    "test": "node tests/test.mjs && node tests/edge.mjs && node tests/overlap.mjs",
     "verify": "npm run build && npm test && npm run examples",
     "examples": "node examples/geometry.mjs && node examples/locality.mjs && node examples/plans.mjs",
     "preflight": "node scripts/preflight.mjs"
