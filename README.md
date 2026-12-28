@@ -4,6 +4,8 @@
 
 [![Illustrative road extension on a 40 by 60 ft site](docs/studio.png)](https://sushil4488.github.io/bhumap-opengeo/)
 
+Drag the building to rotate the view, or tap Rotate. Use the language menu for English, Hindi or Odia. Switch to 2D to inspect the footprint.
+
 Open the demo or download `docs/index.html` and open it offline. Move the orange handle to 15 ft. On this fictional rectangular site the strip covers 600 sq ft including 140 sq ft of the house footprint. Switch between the schematic plan and isometric view. The assumed 10 ft gap is illustrative. No official map, setback rule or approval is implied.
 
 **Two plots can have the same area and still cover different ground.**
@@ -24,7 +26,7 @@ For developers, run `node tests/overlap.mjs` for the comparison examples. The br
 
 Check plot geometry and planning records locally. Six functions work with supplied data. No runtime package dependencies. All examples are fictional.
 
-## Interactive demo 1.6 RC2
+## Interactive demo 1.7
 
 [Open the boundary tools](https://sushil4488.github.io/bhumap-opengeo/) or open docs/index.html offline. The TypeScript package remains at 1.0.0.
 
