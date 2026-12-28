@@ -1,5 +1,5 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-IIbQySxiJimOf7fIxvp+0UPEaJJA9Hp3S5scRdE8QUI='; base-uri 'none'; form-action 'none'">
-<title>BhuMap OpenGeo · Boundary tools · 1.6 RC2</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-tPXEgGUPVal+MX0QH2bK+jFRen1JrgiiUyNINO21SMQ='; base-uri 'none'; form-action 'none'">
+<title>BhuMap OpenGeo · Plot Studio · 1.7</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f2;color:#153640;font:16px/1.5 system-ui}
 header{background:#102a37;color:white;display:flex;align-items:center;justify-content:space-between;padding:18px max(4%,calc((100% - 1080px)/2))}header b{font-size:19px}header span{color:#70deca}small{font:bold 11px/1.5 system-ui;letter-spacing:1.2px}
@@ -16,7 +16,7 @@ main{max-width:760px;margin:auto;padding:20px 16px}nav{display:grid;grid-templat
 <style>
 body{background:#f7f6ef}#home, #legacy{max-width:680px;width:94%;margin:0 auto;padding:15px 6px}#home{padding-bottom:0}#home button{padding:10px 12px}#home select,#home input{font:inherit;background:white;border:1px solid #c7d5cf;color:#143341;padding:9px;border-radius:9px;min-width:0;width:100%}#home #lng{width:auto;font-size:14px}#home h1{margin:14px 0;font:600 25px/1.35 system-ui}#home p{font-size:15px;margin:9px 0}.spread{display:flex;align-items:center;justify-content:space-between;gap:6px}#modes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}#modes button{font-size:14px;padding:8px 2px}#home section{padding:16px;margin:0;background:white;color:#133744;border:1px solid #d5ded7;box-shadow:0 5px 16px #123b3610}#home small{color:#196857}#home b{font-size:22px}#home svg{display:block;width:100%;border-radius:12px;background:#e6ede1;margin:12px 0}#home .note{background:#fff0da;color:#754116;padding:12px;border-radius:9px}#home .line{padding:12px 0;border-bottom:1px solid #e6ece7}#home .go{background:#123645;color:#fff;width:100%;margin-top:14px}#home .track{height:12px;background:#edf0ed;margin:9px 0 16px;border-radius:4px;overflow:hidden}#home i{display:block;background:#148474;height:100%}#home label{font-weight:600;font-size:14px}#home input{margin-top:6px;font-weight:400}#home .pair{align-items:end}#legacy main{width:100%;padding:0}#legacy summary{color:#15584f}#home .fine{font-size:13px}#home output{font-weight:bold}
 </style>
-<header><b>BhuMap <span>OpenGeo</span></b><small>DEMO · 1.6 RC2</small></header>
+<header><b>BhuMap <span>OpenGeo</span></b><select id=lang17 aria-label=Language><option>हिन्दी</option><option selected>English</option><option>ଓଡ଼ିଆ</option></select></header>
 <style>
 #lab{max-width:1100px;margin:18px auto;padding:0 14px;color:#143747}
 #lab h1{font:700 clamp(23px,4vw,38px)/1.15 system-ui;letter-spacing:-1px;margin:7px 0 14px}
@@ -37,7 +37,7 @@ body{background:#f7f6ef}#home, #legacy{max-width:680px;width:94%;margin:0 auto;p
 #lab small{color:#0a7666}
 @media(max-width:740px){#lab article{grid-template-columns:1fr}#lab aside{padding:12px 16px}#lab label{margin-top:3px}#lab{margin:12px auto}#lab figcaption{top:5px;left:6px}}
 @media print{#lab{display:none}}
-</style>
+header select{width:auto;font-size:16px;padding:7px}header b{font-size:17px}#lab button{font-size:15px;min-height:44px}#lab label,#lab p{font-size:16px}#lab svg{cursor:grab}#lab figure{display:grid;align-items:center}#lab figcaption{z-index:1}#lab input{height:29px}#lab article{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}#lab strong{font-size:clamp(25px,3vw,36px)}#lab figure{background:linear-gradient(145deg,#eef3ea,#cee0d5)}@media(max-width:850px){#lab article{grid-template-columns:1fr}#lab button{font-size:14px}#lab input{height:24px}#lab figcaption{position:static;padding:8px 8px 0}#lab svg{margin-top:-5%}#lab aside{padding:14px}}@media(min-width:851px){#lab label,#lab p{font-size:18px}#lab aside{padding:24px}#lab button{font-size:16px}#lab figure{padding-top:38px}} </style>
 <div id=lab><small>FICTIONAL SITE &nbsp; / &nbsp; 01</small><h1>What if the road gets wider?</h1>
 <article><figure><figcaption><button id=iso class=on>3D</button><button id=plan>2D plan</button><button id=turn>Mirror ⇄</button></figcaption><svg id=model viewBox="0 0 600 495" aria-label="Editable rectangular plot with a building and road"></svg></figure>
 <aside><small style="color:#8ce3d0">ROAD OVERLAP</small><br><strong id=loss></strong><p id=explain></p>
@@ -48,7 +48,7 @@ body{background:#f7f6ef}#home, #legacy{max-width:680px;width:94%;margin:0 auto;p
 <footer><span>Drag the orange dot to move the road edge.</span><button id=more16 class=on>Compare GeoJSON ↓</button></footer>
 <p>Fixed depth 60 ft. The house starts 10 ft from the front. Orange marks the road extension. Red marks the affected part of the footprint. Illustrative geometry only. No planning approval or construction advice.</p></div>
 <div id=home>
-<div class=spread><small>ODISHA / DEMO</small><select aria-label="Language" id=lng><option>हिन्दी</option><option>English</option><option>ଓଡ଼ିଆ</option></select></div>
+<div class=spread><small>ODISHA / GEOJSON</small><select aria-label="Language" id=lng><option>हिन्दी</option><option>English</option><option>ଓଡ଼ିଆ</option></select></div>
 <h1 id=hero></h1><div id=modes></div>
 <section id=geo><div class=spread><b id=title12></b><div><button id=minus aria-label="Zoom out">−</button> <button id=plus aria-label="Zoom in">+</button></div></div>
 <p id=help></p><svg id=map12 viewBox="0 0 340 210"></svg><div class=spread id=choices></div>
@@ -696,17 +696,44 @@ render()
 })()
 ;(()=>{
 const el=id=>document.getElementById(id),m=el('model'),W=el('width16'),R=el('road16'),F=el('floor16')
-let flat=false,flip=false,bare=false,drag=false,origin,delta
+let flat=false,bare=false,drag=false,origin,delta
+let angle=36,prev=0
+const T=(en,hi,or)=>[hi,en,or][el('lng').selectedIndex]
+const topLang=el('lang17')
+function copy(){
+ topLang.selectedIndex=el('lng').selectedIndex
+ const q=(sel,...words)=>document.querySelector('#lab '+sel).textContent=T(...words)
+ q('small','PLOT STUDIO · ILLUSTRATIVE SITE','PLOT STUDIO · काल्पनिक प्लॉट','PLOT STUDIO · କାଳ୍ପନିକ ପ୍ଲଟ୍')
+ q('h1','What if the road gets wider?','सड़क चौड़ी हुई तो कितनी ज़मीन आएगी?','ରାସ୍ତା ଚଉଡ଼ା ହେଲେ କେତେ ଜମି ଯିବ?')
+ q('aside small','PLOT AREA IN THE ROAD','सड़क में आने वाला हिस्सा','ରାସ୍ତାରେ ପଡ଼ୁଥିବା ଜମି')
+ q('#plan','2D plan','2D नक्शा','2D ନକ୍ସା')
+ q('#turn','Rotate ↻','घुमाएँ ↻','ଘୂରାନ୍ତୁ ↻')
+ q('#reset16','Reset','रीसेट','ପୁଣି ଆରମ୍ଭ')
+ q('#more16','Compare GeoJSON ↓','GeoJSON मिलाएँ ↓','GeoJSON ତୁଳନା ↓')
+ q('footer span','Drag to rotate in 3D. Drag the orange dot to widen the road.','3D में उंगली से घुमाएँ। सड़क बढ़ाने के लिए नारंगी बिंदु खींचें।','3D ରେ ଆଙ୍ଗୁଠିରେ ଘୂରାନ୍ତୁ। ରାସ୍ତା ଚଉଡ଼ା କରିବାକୁ କମଳା ବିନ୍ଦୁ ଟାଣନ୍ତୁ।')
+ q('> p','Depth 60 ft · Front gap 10 ft. Orange shows land in the road. Red marks the affected footprint. Fictional layout, not an approved plan.','गहराई 60 फुट · सामने 10 फुट खाली। नारंगी हिस्सा सड़क में है। लाल रंग घर का प्रभावित हिस्सा दिखाता है। यह काल्पनिक नक्शा है।','ଗଭୀରତା ୬୦ ଫୁଟ · ସାମ୍ନାରେ ୧୦ ଫୁଟ ଖାଲି। କମଳା ରଙ୍ଗ ରାସ୍ତାରେ ପଡ଼ୁଥିବା ଜମି ଓ ଲାଲ ରଙ୍ଗ ଘରର ପ୍ରଭାବିତ ଅଂଶ ଦେଖାଏ। ଏହା ଏକ କାଳ୍ପନିକ ନକ୍ସା।')
+ const labels=[T('Road extension','सड़क का विस्तार','ରାସ୍ତା ସମ୍ପ୍ରସାରଣ'),T('Plot frontage','प्लॉट की चौड़ाई','ପ୍ଲଟ୍ ଓସାର'),T('Floors','मंज़िलें','ମହଲା')]
+ document.querySelectorAll('#lab label').forEach((l,i)=>l.firstChild.nodeValue=labels[i]+' ')
+}
+topLang.onchange=()=>{el('lng').selectedIndex=topLang.selectedIndex;el('lng').dispatchEvent(new Event('change'))}
+el('lng').addEventListener('change',()=>{copy();paint()})
+copy()
 function paint(){
- const w=+W.value,r=+R.value,n=+F.value,k=flat?5.5:Math.min(4.3,490/(w+64),365/((w+64)*.44+(bare?0:n*9+3)))
- const P=(x,y,z=0)=>{let a=(flip?-1:1)*(x-w/2),b=y-30
- return flat?[300+k*a,255-k*b]:[300+k*(a+b*.83),280+k*(.44*a-.44*b-z+(bare?0:n*2.5))]}
+ const w=+W.value,r=+R.value,n=+F.value,rad=angle*Math.PI/180,C=Math.cos(rad),S=Math.sin(rad),flip=S<0,front=C>=0
+ const V=(x,y,z=0)=>flat?[x,-y]:[C*x+S*y,.52*(S*x-C*y)-.85*z]
+ const bounds=[]
+ for(const x of [-9,w+9])for(const y of [-10,0])bounds.push(V(x,y))
+ for(const x of [0,w])for(const y of [0,60])bounds.push(V(x,y))
+ if(!bare)for(const x of [5,w-5])for(const y of [9,47])bounds.push(V(x,y,n*9+3))
+ const xs=bounds.map(p=>p[0]),ys=bounds.map(p=>p[1]),mid=a=>(Math.min(...a)+Math.max(...a))/2
+ const k=Math.min(540/(Math.max(...xs)-Math.min(...xs)),354/(Math.max(...ys)-Math.min(...ys))),mx=mid(xs),my=mid(ys)
+ const P=(x,y,z=0)=>{let [u,v]=V(x,y,z);return [300+k*(u-mx),255+k*(v-my)]}
  let s='<defs><pattern id="grid16" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H25" fill="none" stroke="#c6d6ce"/></pattern></defs><rect width="600" height="495" fill="url(#grid16)"/>'
  const poly=(pts,c,stroke='none')=>s+='<polygon points="'+pts.map(p=>P(...p).join(',')).join(' ')+'" fill="'+c+'" stroke="'+stroke+'"/>'
  const tile=(x,y,X,Y,z,c,st)=>poly([[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]],c,st)
  function box(x,y,X,Y,z,Z,c,f,d){
- let a=flip?x:X
- poly([[x,y,z],[X,y,z],[X,y,Z],[x,y,Z]],f)
+ let a=flip?x:X;const side=front?y:Y
+ poly([[x,side,z],[X,side,z],[X,side,Z],[x,side,Z]],f)
  poly([[a,y,z],[a,Y,z],[a,Y,Z],[a,y,Z]],d)
  tile(x,y,X,Y,Z,c)
  }
@@ -717,7 +744,7 @@ function paint(){
  tile(0,0,w,r,0,'#ec9556')
  tile(0,r-.18,w,r+.18,0,'#a04013')
  for(let y of [18,32,46,55]){
- let [u,v]=P(flip?3:w-3,y)
+ let [u,v]=P(w-3,y)
  s+='<ellipse cx="'+u+'" cy="'+v+'" rx="13" ry="8" fill="#1d504e55"/><circle cx="'+u+'" cy="'+(v-7)+'" r="11" fill="#397560"/><circle cx="'+(u-3)+'" cy="'+(v-11)+'" r="8" fill="#63996d"/>'
  }
  if(!bare){
@@ -726,8 +753,27 @@ function paint(){
  for(let i=0;i<(flat?1:n);i++){
  let z=i*9
  box(a,10,b,46,z,z+9,'#f4f2e8','#fff7df','#c4bdac')
- for(let x=a+2;x<b-3;x+=6)poly([[x,10,z+2],[x+3,10,z+2],[x+3,10,z+7],[x,10,z+7]],'#285061')
- for(let y=14;y<44;y+=7){let x=flip?a:b;poly([[x,y,z+2],[x,y+4,z+2],[x,y+4,z+7],[x,y,z+7]],'#395767')}
+ const face=front?10:46,edge=flip?a:b
+ const glass=(u,v,start,end,low,top,side,c)=>poly([[u,v,low],[start,end,low],[start,end,top],[u,v,top]],c)
+ if(!flat){
+ let count=Math.floor((b-a)/6),span=(b-a)/count
+ for(let j=0;j<count;j++){
+ let l=a+span*j+1,h=l+span-2,door=j===Math.floor(count/2)&&front
+ let lo=z+(door?0:2)
+ glass(l,face,h,face,lo,z+7,false,door&&!i?'#955937':'#234357')
+ glass(l+.25,face,h-.25,face,lo+.25,z+6.7,false,door&&!i?'#b77c55':'#63919b')
+ glass(l+.3,face,h-.3,face,z+5,z+6.7,false,'#416175')
+ glass((l+h)/2,face,(l+h)/2+.16,face,lo,z+7,false,'#f8efe4')
+ if(i&&front){
+ glass(l-.55,face,h+.55,face,z+.5,z+3,false,'#295669b0')
+ glass(l-.55,face,h+.55,face,z+3,z+3.3,false,'#173749')
+ }
+ }
+ for(let y=12;y<44;y+=6){
+ glass(edge,y,edge,y+3,z+2,z+7,true,'#183348')
+ glass(edge,y+.15,edge,y+2.85,z+2.2,z+5,true,'#548191')
+ }
+ }
  box(a-.5,9.8,b+.5,46.5,z+8,z+9,'#e7dfcc','#e4d8c1','#ac9c83')
  if(!flat){box(a+1,10.5,b-1,45,z+9,z+9.3,'#91a5a4','#c1b497','#908676');box(a+2,32,a+8,42,z+9.3,z+11,'#fdf6e6','#ede2cd','#bbb5a7')}
  }
@@ -737,19 +783,22 @@ function paint(){
  origin=P(flip?w:0,0);delta=P(flip?w:0,1).map((v,i)=>v-origin[i])
  let [x,y]=P(flip?w:0,r)
  s+='<circle cx="'+x+'" cy="'+y+'" r="13" stroke="white" stroke-width="4" fill="#e97a30"/><circle cx="'+x+'" cy="'+y+'" r="34" fill="transparent" id="knob16" style="cursor:grab"/>'
- s+='<text x="300" y="475" text-anchor="middle" font-size="18" font-family="system-ui" fill="#173848">'+w+' × 60 ft   ·   '+w*60+' sq ft   ·   '+(bare?'Empty plot':n+' floor'+(n>1?'s':''))+'</text>'
+ s+='<text x="300" y="474" text-anchor="middle" font-size="22" font-family="system-ui" fill="#173848">'+w+' × 60 ft   ·   '+w*60+' sq ft   ·   '+(bare?T('Empty plot','खाली प्लॉट','ଖାଲି ପ୍ଲଟ୍'):n+T(n>1?' floors':' floor',' मंज़िल',' ମହଲା'))+'</text>'
  m.innerHTML=s
  el('rv').value=r+' ft';el('wv').value=w+' ft';el('fv').value=bare?'—':n
  el('loss').textContent=w*r+' sq ft · '+Number((100*r/60).toFixed(1))+'%'
  el('explain').textContent=w*(60-r)+' sq ft outside the road. '+(bare?'':r>10?'House overlap is '+(r-10)*(w-12)+' sq ft.':r===10?'Road touches the house.':(10-r)+' ft gap to house.')
- el('iso').className=flat?'':'on';el('plan').className=flat?'on':'';F.disabled=bare;el('empty16').textContent=bare?'Add house':'Empty plot'
+  if(topLang.selectedIndex!==1){
+ el('explain').textContent=w*(60-r)+T('',' sq ft सड़क से बाहर। ',' sq ft ରାସ୍ତା ବାହାରେ। ')+(bare?'':r>10?T('','घर का प्रभावित हिस्सा ','ଘରର ପ୍ରଭାବିତ ଅଂଶ ')+(r-10)*(w-12)+' sq ft':r===10?T('','सड़क घर को छूती है।','ରାସ୍ତା ଘରକୁ ଲାଗିଛି।'):T('','घर से दूरी ','ଘରଠାରୁ ଦୂରତା ')+(10-r)+' ft')
+ }
+ el('iso').className=flat?'':'on';el('plan').className=flat?'on':'';F.disabled=bare;el('empty16').textContent=bare?T('Add house','घर जोड़ें','ଘର ଯୋଡ଼ନ୍ତୁ'):T('Empty plot','खाली प्लॉट','ଖାଲି ପ୍ଲଟ୍')
 }
-m.onpointerdown=e=>{if(e.target.id==='knob16'){drag=true;m.setPointerCapture(e.pointerId)}}
-m.onpointermove=e=>{if(!drag)return;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.getScreenCTM().inverse()),[a,b]=delta;R.value=Math.round(((p.x-origin[0])*a+(p.y-origin[1])*b)/(a*a+b*b));paint()}
+m.onpointerdown=e=>{if(e.target.id==='knob16'||!flat){prev=e.clientX;drag=e.target.id==='knob16'?1:2;m.setPointerCapture(e.pointerId)}}
+m.onpointermove=e=>{if(!drag)return;if(drag===2){angle=(angle+(e.clientX-prev)*.8+360)%360;prev=e.clientX;paint();return};let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.getScreenCTM().inverse()),[a,b]=delta;R.value=Math.round(((p.x-origin[0])*a+(p.y-origin[1])*b)/(a*a+b*b));paint()}
 m.onlostpointercapture=m.onpointerup=m.onpointercancel=()=>drag=false
 for(let e of [W,R,F])e.oninput=paint
-el('iso').onclick=()=>{flat=false;paint()};el('plan').onclick=()=>{flat=true;paint()};el('turn').onclick=()=>{flip=!flip;paint()}
-el('empty16').onclick=()=>{bare=!bare;paint()};el('reset16').onclick=()=>{bare=flat=flip=false;W.value=40;F.value=2;R.value=6;paint()}
+el('iso').onclick=()=>{flat=false;paint()};el('plan').onclick=()=>{flat=true;paint()};el('turn').onclick=()=>{flat=false;angle=(angle+45)%360;paint()}
+el('empty16').onclick=()=>{bare=!bare;paint()};el('reset16').onclick=()=>{angle=36;bare=flat=false;W.value=40;F.value=2;R.value=6;paint()}
 el('more16').onclick=()=>{el('modes').children[4].click();el('home').scrollIntoView()}
 paint()
 })()
