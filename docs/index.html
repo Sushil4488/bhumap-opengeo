@@ -1,5 +1,5 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-xqrQh0nxICEJDDEjZ61RkwY5YIdXxdo0Y9265g0pUMI='; base-uri 'none'; form-action 'none'">
-<title>BhuMap OpenGeo · Boundary tools · 1.5 RC2</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-IIbQySxiJimOf7fIxvp+0UPEaJJA9Hp3S5scRdE8QUI='; base-uri 'none'; form-action 'none'">
+<title>BhuMap OpenGeo · Boundary tools · 1.6 RC2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f2;color:#153640;font:16px/1.5 system-ui}
 header{background:#102a37;color:white;display:flex;align-items:center;justify-content:space-between;padding:18px max(4%,calc((100% - 1080px)/2))}header b{font-size:19px}header span{color:#70deca}small{font:bold 11px/1.5 system-ui;letter-spacing:1.2px}
@@ -9,14 +9,44 @@ article{display:grid;grid-template-columns:1fr 1fr;gap:12px}section{border-radiu
 section+section{background:#112f3d;color:#eef8fc}section+section small{color:#76d9c3}
 textarea,pre{width:100%;font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}textarea{height:282px;resize:vertical;display:block;margin:14px 0;background:#f6f8f7;color:#143c42;border:1px solid #d4e3e1;border-radius:8px;padding:12px}pre{max-height:325px;overflow:auto;color:#d0ebe8}h2{font-size:20px;overflow-wrap:anywhere;margin:12px 0}footer{font-size:14px;padding:18px 0;color:#47616c}
 @media(max-width:720px){article{grid-template-columns:1fr}section{padding:15px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{padding:9px 4px}textarea{height:210px;font-size:16px}header small{letter-spacing:0}header b{font-size:16px}main{margin:16px auto}}
-</style>
+ .score16{background:#102d3d;color:white;border-radius:15px;padding:16px;margin:12px 0;line-height:1.55}.score16 strong{color:#83e3cc;display:block;font: bold 38px system-ui}.score16 div:last-child{font-size:14px;color:#ffe1bc}#out15 svg{width:100%;max-height:290px}#report15{max-width:780px;margin:auto}@media print{.score16,.score16 strong,.score16 div:last-child{color:black}} #report15 #title15{display:none}#home:has(#report15:not([hidden])) #modes{margin:6px 0}#report15 #instructions15{margin:0 0 6px}#report15 #out15 svg{max-height:205px}@media(max-width:560px){#home:has(#report15:not([hidden])) #modes{display:flex;overflow:auto;flex-wrap:nowrap}#home:has(#report15:not([hidden])) #modes button{flex:none}#home:has(#report15:not([hidden])) #modes button:last-child{order:-1}#report15{padding:12px}.score16{margin:6px 0;padding:10px}.score16 strong{font-size:30px}} </style>
 <style>
 main{max-width:760px;margin:auto;padding:20px 16px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0}nav button{min-width:0;font-size:13px;padding:10px 1px;letter-spacing:0}h1{font:normal clamp(27px,5vw,39px)/1.15 Georgia;margin:9px 0}#card{padding:20px;border-radius:19px;background:#102c3b;color:white}#card p{color:#e2eded;margin:8px 0}#card small{color:#77deca}#answer{font:bold 28px/1.2 system-ui;margin:10px 0}#card label{display:block;margin:10px 0}#card input,select{font:inherit;width:100%;min-width:0;padding:9px;border-radius:8px;border:1px solid #b1cac4;background:white;color:#153640}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}#card i{display:block;height:17px;background:#72d8c4;margin:7px 0 13px;border-radius:3px}#card i:last-child{background:repeating-linear-gradient(115deg,#eeac80 0 6px,#ca8054 6px 9px)}#card button{background:#a0efdc;color:#102c3b;margin-top:10px}summary{cursor:pointer;font-weight:600;padding:14px 0}article{display:block}section{margin-bottom:10px}footer{font-size:13px}header{padding:16px}#card svg{display:block;width:100%;max-height:158px}#card input[type=range]{padding:0;accent-color:#78dfc8}#card strong{color:#ffd0a7}button{white-space:normal}#card p,footer{overflow-wrap:anywhere}
 </style>
 <style>
 body{background:#f7f6ef}#home, #legacy{max-width:680px;width:94%;margin:0 auto;padding:15px 6px}#home{padding-bottom:0}#home button{padding:10px 12px}#home select,#home input{font:inherit;background:white;border:1px solid #c7d5cf;color:#143341;padding:9px;border-radius:9px;min-width:0;width:100%}#home #lng{width:auto;font-size:14px}#home h1{margin:14px 0;font:600 25px/1.35 system-ui}#home p{font-size:15px;margin:9px 0}.spread{display:flex;align-items:center;justify-content:space-between;gap:6px}#modes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}#modes button{font-size:14px;padding:8px 2px}#home section{padding:16px;margin:0;background:white;color:#133744;border:1px solid #d5ded7;box-shadow:0 5px 16px #123b3610}#home small{color:#196857}#home b{font-size:22px}#home svg{display:block;width:100%;border-radius:12px;background:#e6ede1;margin:12px 0}#home .note{background:#fff0da;color:#754116;padding:12px;border-radius:9px}#home .line{padding:12px 0;border-bottom:1px solid #e6ece7}#home .go{background:#123645;color:#fff;width:100%;margin-top:14px}#home .track{height:12px;background:#edf0ed;margin:9px 0 16px;border-radius:4px;overflow:hidden}#home i{display:block;background:#148474;height:100%}#home label{font-weight:600;font-size:14px}#home input{margin-top:6px;font-weight:400}#home .pair{align-items:end}#legacy main{width:100%;padding:0}#legacy summary{color:#15584f}#home .fine{font-size:13px}#home output{font-weight:bold}
 </style>
-<header><b>BhuMap <span>OpenGeo</span></b><small>DEMO · 1.5 RC2</small></header>
+<header><b>BhuMap <span>OpenGeo</span></b><small>DEMO · 1.6 RC2</small></header>
+<style>
+#lab{max-width:1100px;margin:18px auto;padding:0 14px;color:#143747}
+#lab h1{font:700 clamp(23px,4vw,38px)/1.15 system-ui;letter-spacing:-1px;margin:7px 0 14px}
+#lab article{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+#lab figure{margin:0;position:relative;background:#dce7df;border-radius:18px;overflow:hidden}
+#lab svg{display:block;width:100%;height:auto;touch-action:none}
+#lab figcaption{position:absolute;top:10px;left:12px;display:flex;gap:4px}
+#lab button{font:600 13px system-ui;min-height:38px;padding:8px 12px;background:white;color:#193a46}
+#lab button.on{background:#143747;color:white}
+#lab aside{background:#112e3b;color:#fff;padding:18px;border-radius:18px}
+#lab label{display:block;color:white;font-size:14px;margin-top:9px}
+#lab output{float:right;color:#8ce3d0}
+#lab input{width:100%;accent-color:#69d8bc;height:23px;padding:0;margin:2px 0}
+#lab p{font:14px/1.45 system-ui;margin:6px 0 10px}
+#lab aside p{color:#dae8e6}
+#lab strong{color:#ffc390;font-size:29px}
+#lab footer{display:flex;justify-content:space-between;align-items:center;padding:10px 0;margin:0;flex-wrap:wrap}
+#lab small{color:#0a7666}
+@media(max-width:740px){#lab article{grid-template-columns:1fr}#lab aside{padding:12px 16px}#lab label{margin-top:3px}#lab{margin:12px auto}#lab figcaption{top:5px;left:6px}}
+@media print{#lab{display:none}}
+</style>
+<div id=lab><small>FICTIONAL SITE &nbsp; / &nbsp; 01</small><h1>What if the road gets wider?</h1>
+<article><figure><figcaption><button id=iso class=on>3D</button><button id=plan>2D plan</button><button id=turn>Mirror ⇄</button></figcaption><svg id=model viewBox="0 0 600 495" aria-label="Editable rectangular plot with a building and road"></svg></figure>
+<aside><small style="color:#8ce3d0">ROAD OVERLAP</small><br><strong id=loss></strong><p id=explain></p>
+<label>Road extension <output id=rv></output><input type=range id=road16 min=0 max=20 value=6></label>
+<label>Plot frontage <output id=wv></output><input type=range id=width16 min=30 max=60 value=40></label>
+<label>Floors <output id=fv></output><input type=range id=floor16 min=1 max=4 value=2></label>
+<button id=empty16>Empty plot</button> <button id=reset16>Reset</button></aside></article>
+<footer><span>Drag the orange dot to move the road edge.</span><button id=more16 class=on>Compare GeoJSON ↓</button></footer>
+<p>Fixed depth 60 ft. The house starts 10 ft from the front. Orange marks the road extension. Red marks the affected part of the footprint. Illustrative geometry only. No planning approval or construction advice.</p></div>
 <div id=home>
 <div class=spread><small>ODISHA / DEMO</small><select aria-label="Language" id=lng><option>हिन्दी</option><option>English</option><option>ଓଡ଼ିଆ</option></select></div>
 <h1 id=hero></h1><div id=modes></div>
@@ -419,7 +449,7 @@ function simple(i){
 }
 select(0)
 ;(()=>{
-let lang=0,mode=0,k=0,z=1,linked=true
+let lang=1,mode=4,k=0,z=1,linked=true
 const tr=(...words)=>words[lang],put=(id,...words)=>$(id).textContent=tr(...words),names=['A','B','C'],factors=[1,.09290304,40.468564224,4046.8564224]
 const plots=[[0,0,20,20],[20,0,36,20],[36,0,56,20]].map(([a,b,c,d])=>[[a,b],[c,b],[c,d],[a,d],[a,b]].map(([x,y])=>[+(85.82+x/1e5).toFixed(5),+(20.27+y/1e5).toFixed(5)]))
 const area=()=>inspect({type:'Polygon',coordinates:[plots[k]]}).area
@@ -472,6 +502,8 @@ function diff(){
  $('diff12').innerHTML=[x,y].map((v,i)=>'<p>'+$(i?'late':'early').textContent+' · '+v+' m</p><div class=track><i style="width:'+100*v/Math.max(x,y)+'%;background:'+(i?'#ce7742':'#148474')+'"></i></div>').join('')+'<b>'+(!d?tr('चौड़ाई बराबर है','Equal widths','ସମାନ ଓସାର'):Math.abs(d)+' m '+(d>0?tr('ज़्यादा प्रस्तावित','wider in draft','ଅଧିକ ପ୍ରସ୍ତାବିତ'):tr('कम प्रस्तावित','narrower in draft','କମ୍ ପ୍ରସ୍ତାବିତ')))+'</b>'
 }
 function page(m){
+ if(m===4)put('hero','दोनों नक्शों में कितनी ज़मीन एक है?','How much land do both maps share?','ଦୁଇଟି ମାନଚିତ୍ରରେ କେତେ ଜମି ସମାନ?')
+ else put('hero','प्लॉट चुनें और नाप देखें','Explore a sample plot','ପ୍ଲଟ୍ ବାଛି ମାପ ଦେଖନ୍ତୁ')
  
  $('limit').hidden=m>=3;mode=m;['geo','convert','docs12','import14','report15'].forEach((id,i)=>{$(id).hidden=i!==m;$('modes').children[i].setAttribute('aria-pressed',i===m)})
  if(linked){$('qty').value=Number((area()/factors[$('unit12').selectedIndex]).toFixed(9));convert()}
@@ -539,7 +571,16 @@ function show14(){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
  svg.setAttribute('viewBox','0 0 280 176')
  svg.innerHTML='<polygon fill="#97d8bf" stroke="#096054" stroke-width="2" points="'+xy.join(' ')+'"/><text x="247" y="18" font-size="12">N ↑</text>'+xy.slice(1,51).map(([a,b])=>'<circle cx="'+a+'" cy="'+b+'" r="3" fill="#143541"/>').join('')
- out.append(svg);line('b','≈ '+fmt(area)+' m²')
+ out.append(svg)
+ try{
+ const f=coverage(a.ring,b.ring),m=a.result.area*f
+ const k=document.createElement('div');k.className='score16'
+ const title=document.createElement('strong');title.textContent='≈ '+Number((100*f).toFixed(2))+'%'
+ const note=document.createElement('div')
+ note.textContent=tr('A का हिस्सा जो B में भी है','of A also lies inside B','A ର ଏତିକି ଅଂଶ B ଭିତରେ ମଧ୍ୟ ଅଛି')
+ const sub=document.createElement('div');sub.textContent=tr('साझा क्षेत्र','Shared area','ସାଧାରଣ କ୍ଷେତ୍ରଫଳ')+' ≈ '+m.toFixed(2)+' m² · '+(m/.09290304).toFixed(1)+' sq ft'
+ k.append(title,note,sub);out.prepend(k)
+ }catch{line('Overlap unavailable','note')};line('b','≈ '+fmt(area)+' m²')
  line('p',(points.length-1)+tr(' कोने',' corners',' କୋଣ')+' · ≈ '+fmt(area/40.468564224)+' decimal')
  for(const w of warnings)line('p',w.startsWith('Clockwise')?tr('बिंदु घड़ी की दिशा में हैं। उलटा क्रम बेहतर है।',w,'ବିନ୍ଦୁଗୁଡ଼ିକ ଘଣ୍ଟା କଣ୍ଟା ଦିଗରେ ଅଛି। ଓଲଟା କ୍ରମ ଭଲ।'):tr('भुवनेश्वर के डेमो क्षेत्र के बाहर। स्थान जाँचें।',w,'ଭୁବନେଶ୍ୱର ନମୁନା ଅଞ୍ଚଳ ବାହାରେ। ସ୍ଥାନ ଯାଞ୍ଚ କରନ୍ତୁ।'),'note')
 }
@@ -560,6 +601,35 @@ $('clear14').onclick=()=>{seq14++;check14=null;show14()}
 $('demo14').onclick=()=>{seq14++;validate14('Demo · '+names[k],{type:'Polygon',coordinates:[plots[k]]})}
 $('bad14').onclick=()=>{seq14++;validate14('Demo · '+names[k],{type:'Polygon',coordinates:[plots[k].slice(0,-1)]})}
 
+// MIT • BhuMap AI. Inputs are validated closed 2D simple rings.
+// Signed triangles partition each ring algebraically. Clip each pair
+// to a convex intersection before summing the signed contributions.
+function coverage(a,b){
+ const cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])
+ const fan=p=>p.slice(2,-1).map((r,i)=>[p[0],p[i+1],r]).filter(t=>cross(...t)!==0)
+ const A=fan(a),B=fan(b)
+ const denom=A.reduce((s,t)=>s+cross(...t),0)
+ let sum=0
+ for(const t of A)for(const u of B){
+  let poly=t,sign=Math.sign(cross(...u))
+  for(let i=0;i<3&&poly.length;i++){
+   const side=p=>sign*cross(u[i],u[(i+1)%3],p),out=[]
+   let p=poly.at(-1),d=side(p)
+   for(const q of poly){
+    let e=side(q)
+    if((d<0)!==(e<0))out.push(p.map((v,j)=>v+(q[j]-v)*d/(d-e)))
+    if(e>=0)out.push(q)
+    p=q;d=e
+   }
+   poly=out
+  }
+  for(let j=2;j<poly.length;j++)sum+=sign*cross(poly[0],poly[j-1],poly[j])
+ }
+ const f=Math.abs(sum/denom)
+ if(!Number.isFinite(f)||f>1.000001)throw Error('Unstable geometry')
+ return Math.min(1,f)
+}
+
 let pair15=[null,null],token15=[0,0]
 function sample15(shift){
  const a=initial[0],b=a.map(([x,y])=>[+(shift?x+.00008:a[0][0]+(x-a[0][0])*.75).toFixed(8),y])
@@ -568,7 +638,7 @@ function sample15(shift){
 }
 function show15(){
  put('title15','दो सीमाओं की तुलना','Compare boundaries','ଦୁଇଟି ସୀମାର ତୁଳନା')
- put('instructions15','उदाहरण चुनें या A और B में एक-एक टेस्ट फ़ाइल खोलें। दोनों सीमाएँ एक ही पैमाने पर हैं।','Try a sample or open two test files. Both outlines use one scale.','ନମୁନା ବାଛନ୍ତୁ କିମ୍ବା ଦୁଇଟି ପରୀକ୍ଷା ଫାଇଲ୍ ଖୋଲନ୍ତୁ। ଉଭୟ ସୀମା ସମାନ ସ୍କେଲରେ ଅଛି।')
+ put('instructions15','उदाहरण चुनें या A और B में एक-एक टेस्ट फ़ाइल खोलें। दोनों सीमाएँ एक ही पैमाने पर हैं।','Try a sample or open two test files. Dark blue shows the overlap.','ନମୁନା ବାଛନ୍ତୁ କିମ୍ବା ଦୁଇଟି ପରୀକ୍ଷା ଫାଇଲ୍ ଖୋଲନ୍ତୁ। ଉଭୟ ସୀମା ସମାନ ସ୍କେଲରେ ଅଛି।')
  put('cut15','छोटा प्लॉट','Smaller plot','ଛୋଟ ପ୍ଲଟ୍');put('shift15','जगह बदली','Shifted plot','ସ୍ଥାନ ବଦଳିଛି')
  put('a15','A फ़ाइल चुनें','Choose file A','A ଫାଇଲ୍ ବାଛନ୍ତୁ');put('b15','B फ़ाइल चुनें','Choose file B','B ଫାଇଲ୍ ବାଛନ୍ତୁ')
  put('print15','प्रिंट रिपोर्ट','Print report','ରିପୋର୍ଟ ପ୍ରିଣ୍ଟ');put('clear15','दोनों हटाएँ','Clear both','ଉଭୟ ହଟାନ୍ତୁ')
@@ -584,6 +654,15 @@ function show15(){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 300 188')
  svg.innerHTML='<defs><clipPath id="shared15"><polygon points="'+pts(a)+'"/></clipPath></defs><rect width="300" height="188" fill="#f2f4ee"/><polygon fill="#eba46e" points="'+pts(a)+'"/><polygon fill="#66c3bf" points="'+pts(b)+'"/><polygon clip-path="url(#shared15)" fill="#23526a" points="'+pts(b)+'"/><text x="270" y="15" font-size="11">N ↑</text>'
  out.append(svg)
+ try{
+ const f=coverage(a.ring,b.ring),m=a.result.area*f
+ const k=document.createElement('div');k.className='score16'
+ const title=document.createElement('strong');title.textContent='≈ '+Number((100*f).toFixed(2))+'%'
+ const note=document.createElement('div')
+ note.textContent=tr('A का हिस्सा जो B में भी है','of A also lies inside B','A ର ଏତିକି ଅଂଶ B ଭିତରେ ମଧ୍ୟ ଅଛି')
+ const sub=document.createElement('div');sub.textContent=tr('साझा क्षेत्र','Shared area','ସାଧାରଣ କ୍ଷେତ୍ରଫଳ')+' ≈ '+m.toFixed(2)+' m² · '+(m/.09290304).toFixed(1)+' sq ft'
+ k.append(title,note,sub);out.prepend(k)
+ }catch{line('Overlap unavailable','note')}
  let key=document.createElement('div');key.className='key';['A','B',tr('दोनों','Both','ଉଭୟ')].forEach((label,i)=>{let span=document.createElement('span'),sw=document.createElement('em');sw.style.background=['#eba46e','#66c3bf','#23526a'][i];span.append(sw,label);key.append(span)});out.append(key)
  const x=a.result.area,y=b.result.area,d=y-x,round=n=>Number(n.toFixed(2)),signed=n=>Math.abs(n)>1e-7&&round(n)===0?(n<0?'−':' +')+'<0.01':(round(n)>0?'+':'')+round(n)
  line('A  '+x.toFixed(4)+' m²   →   B  '+y.toFixed(4)+' m²','metric')
@@ -611,8 +690,67 @@ function show15(){
 $('clear15').onclick=()=>{token15[0]++;token15[1]++;pair15=[null,null];show15()}
 $('print15').onclick=()=>window.print()
 $('cut15').onclick=()=>sample15(false);$('shift15').onclick=()=>sample15(true)
-sample15(false)
-
+sample15(true)
+$('lng').selectedIndex=1
 render()
+})()
+;(()=>{
+const el=id=>document.getElementById(id),m=el('model'),W=el('width16'),R=el('road16'),F=el('floor16')
+let flat=false,flip=false,bare=false,drag=false,origin,delta
+function paint(){
+ const w=+W.value,r=+R.value,n=+F.value,k=flat?5.5:Math.min(4.3,490/(w+64),365/((w+64)*.44+(bare?0:n*9+3)))
+ const P=(x,y,z=0)=>{let a=(flip?-1:1)*(x-w/2),b=y-30
+ return flat?[300+k*a,255-k*b]:[300+k*(a+b*.83),280+k*(.44*a-.44*b-z+(bare?0:n*2.5))]}
+ let s='<defs><pattern id="grid16" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H25" fill="none" stroke="#c6d6ce"/></pattern></defs><rect width="600" height="495" fill="url(#grid16)"/>'
+ const poly=(pts,c,stroke='none')=>s+='<polygon points="'+pts.map(p=>P(...p).join(',')).join(' ')+'" fill="'+c+'" stroke="'+stroke+'"/>'
+ const tile=(x,y,X,Y,z,c,st)=>poly([[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]],c,st)
+ function box(x,y,X,Y,z,Z,c,f,d){
+ let a=flip?x:X
+ poly([[x,y,z],[X,y,z],[X,y,Z],[x,y,Z]],f)
+ poly([[a,y,z],[a,Y,z],[a,Y,Z],[a,y,Z]],d)
+ tile(x,y,X,Y,Z,c)
+ }
+ tile(-9,-10,w+9,0,0,'#425661')
+ for(let x=-8;x<w+7;x+=8)tile(x,-5,x+4,-4.6,0,'#f7efcf')
+ box(0,0,w,60,-1.4,0,'#a5c9a1','#6c907c','#61806d')
+ tile(0,0,w,60,0,'none','#0b635a')
+ tile(0,0,w,r,0,'#ec9556')
+ tile(0,r-.18,w,r+.18,0,'#a04013')
+ for(let y of [18,32,46,55]){
+ let [u,v]=P(flip?3:w-3,y)
+ s+='<ellipse cx="'+u+'" cy="'+v+'" rx="13" ry="8" fill="#1d504e55"/><circle cx="'+u+'" cy="'+(v-7)+'" r="11" fill="#397560"/><circle cx="'+(u-3)+'" cy="'+(v-11)+'" r="8" fill="#63996d"/>'
+ }
+ if(!bare){
+ let a=6,b=w-6
+ tile(a-2,10,b,50,0,'#1e454344')
+ for(let i=0;i<(flat?1:n);i++){
+ let z=i*9
+ box(a,10,b,46,z,z+9,'#f4f2e8','#fff7df','#c4bdac')
+ for(let x=a+2;x<b-3;x+=6)poly([[x,10,z+2],[x+3,10,z+2],[x+3,10,z+7],[x,10,z+7]],'#285061')
+ for(let y=14;y<44;y+=7){let x=flip?a:b;poly([[x,y,z+2],[x,y+4,z+2],[x,y+4,z+7],[x,y,z+7]],'#395767')}
+ box(a-.5,9.8,b+.5,46.5,z+8,z+9,'#e7dfcc','#e4d8c1','#ac9c83')
+ if(!flat){box(a+1,10.5,b-1,45,z+9,z+9.3,'#91a5a4','#c1b497','#908676');box(a+2,32,a+8,42,z+9.3,z+11,'#fdf6e6','#ede2cd','#bbb5a7')}
+ }
+ if(flat){tile(a,10,b,46,0,'#fff9e7','#234953');tile(a,28,b,28.6,0,'#234953');tile(w/2,28,w/2+.6,46,0,'#234953');if(r>10)tile(a,10,b,r,0,'#db5d45')}
+ }
+ if(!flat&&!bare&&r>10)tile(6,10,w-6,r,n*9+.4,"#d95743cc")
+ origin=P(flip?w:0,0);delta=P(flip?w:0,1).map((v,i)=>v-origin[i])
+ let [x,y]=P(flip?w:0,r)
+ s+='<circle cx="'+x+'" cy="'+y+'" r="13" stroke="white" stroke-width="4" fill="#e97a30"/><circle cx="'+x+'" cy="'+y+'" r="34" fill="transparent" id="knob16" style="cursor:grab"/>'
+ s+='<text x="300" y="475" text-anchor="middle" font-size="18" font-family="system-ui" fill="#173848">'+w+' × 60 ft   ·   '+w*60+' sq ft   ·   '+(bare?'Empty plot':n+' floor'+(n>1?'s':''))+'</text>'
+ m.innerHTML=s
+ el('rv').value=r+' ft';el('wv').value=w+' ft';el('fv').value=bare?'—':n
+ el('loss').textContent=w*r+' sq ft · '+Number((100*r/60).toFixed(1))+'%'
+ el('explain').textContent=w*(60-r)+' sq ft outside the road. '+(bare?'':r>10?'House overlap is '+(r-10)*(w-12)+' sq ft.':r===10?'Road touches the house.':(10-r)+' ft gap to house.')
+ el('iso').className=flat?'':'on';el('plan').className=flat?'on':'';F.disabled=bare;el('empty16').textContent=bare?'Add house':'Empty plot'
+}
+m.onpointerdown=e=>{if(e.target.id==='knob16'){drag=true;m.setPointerCapture(e.pointerId)}}
+m.onpointermove=e=>{if(!drag)return;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.getScreenCTM().inverse()),[a,b]=delta;R.value=Math.round(((p.x-origin[0])*a+(p.y-origin[1])*b)/(a*a+b*b));paint()}
+m.onlostpointercapture=m.onpointerup=m.onpointercancel=()=>drag=false
+for(let e of [W,R,F])e.oninput=paint
+el('iso').onclick=()=>{flat=false;paint()};el('plan').onclick=()=>{flat=true;paint()};el('turn').onclick=()=>{flip=!flip;paint()}
+el('empty16').onclick=()=>{bare=!bare;paint()};el('reset16').onclick=()=>{bare=flat=flip=false;W.value=40;F.value=2;R.value=6;paint()}
+el('more16').onclick=()=>{el('modes').children[4].click();el('home').scrollIntoView()}
+paint()
 })()
 </script></html>
