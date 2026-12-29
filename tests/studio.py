@@ -6,10 +6,12 @@ with sync_playwright() as w:
   p=b.new_page(viewport={'width':width,'height':900},offline=True);p.set_default_timeout(2500)
   errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
   p.goto(Path('docs/index.html').resolve().as_uri())
+  assert not p.locator(".score16").is_visible()
+  p.click("#extrasTitle")
   print(p.inner_text('.score16'))
   assert '60%' in p.inner_text('.score16') and p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   assert not errors,errors
-  p.click("#plan");p.focus("#road16");p.keyboard.press("Home")
+  p.click("#studio18");p.click("#plan");p.focus("#road16");p.keyboard.press("Home")
   for i in range(10):p.keyboard.press("ArrowRight")
   assert "touches" in p.inner_text("#explain")
   for i in range(5):p.keyboard.press("ArrowRight")
