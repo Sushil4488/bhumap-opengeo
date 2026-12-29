@@ -1,5 +1,5 @@
 // From repository root, run node scripts/package-impact.mjs with Node 22+ and npm.
-// Builds a private local tarball in a new temporary folder. No registry uploads.
+// Builds a local tarball in a new temporary folder. No registry uploads.
 import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -14,16 +14,16 @@ for (const f of ['dist/core.js','dist/core.d.ts','LICENSE','overlap.mjs'])
   copyFileSync(f, join(pkg, f))
 const write = (file, data) => writeFileSync(join(pkg,file), data)
 write('package.json', `{
-  "name":"bhumap-opengeo","version":"2.1.0-rc.1","private":true,
+  "name":"bhumap-opengeo","version":"2.1.0","repository":{"type":"git","url":"git+https://github.com/Sushil4488/bhumap-opengeo.git"},
   "description":"Offline plot geometry, road scenarios and GeoJSON overlap",
   "type":"module","license":"MIT","engines":{"node":">=22"},
   "exports":{".":{"types":"./index.d.ts","import":"./index.js"}},
   "types":"./index.d.ts","files":["dist","index.js","index.d.ts","impact.js","overlap.mjs","report.js"]
 }
 `)
-write('README.md', `# BhuMap OpenGeo · 2.1 RC1
+write('README.md', `# BhuMap OpenGeo · 2.1.0
 
-Install the local tarball on Node 22+ with npm install ./bhumap-opengeo-2.1.0-rc.1.tgz. Package publication is disabled. ESM only. No runtime dependencies.
+Install the local tarball on Node 22+ with npm install ./bhumap-opengeo-2.1.0.tgz. ESM only. No runtime dependencies.
 
 ~~~js
 import {roadImpact, convertArea, plotReport} from 'bhumap-opengeo'
