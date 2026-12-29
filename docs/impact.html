@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-uspKYtj5zvmXoCdZ01gDWLPQt0nDdKkX+hwoomyoMJE='; base-uri 'none'; form-action 'none'"><title>BhuMap OpenGeo • Plot Impact 2.1 RC1</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5ef;color:#102f37;font:16px/1.45 system-ui;margin:0}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{background:#102935;color:white;padding:14px max(4%,(100% - 1060px)/2)}header b{font-size:19px}header span{color:#85dfca}main{width:92%;max-width:1060px;margin:26px auto}small{font:bold 11px system-ui;letter-spacing:1.3px;color:#096d61}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:9px 0}p{margin:8px 0 15px}article{display:grid;grid-template-columns:1.24fr 1fr;gap:16px}section,aside{border-radius:17px;padding:20px;background:white;border:1px solid #dae4dc;min-width:0}aside{background:#102f39;color:white}aside small{color:#9debd9}#score{font-size:clamp(25px,4vw,37px);font-weight:bold;color:#ffbf91}svg{width:100%;display:block;margin:10px auto;border-radius:12px;background:#edf2eb;max-height:340px}button,input,select,a{font:inherit;color:inherit;min-height:44px;padding:9px;border:1px solid #cddbd6;background:white;border-radius:9px;min-width:0}button,a{cursor:pointer;font-weight:650;font-size:14px;text-decoration:none}button[aria-pressed=true],.primary{background:#067461;color:white;border-color:#067461}header select{background:#163a44}nav{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}nav button{flex:auto}h2{font-size:19px;margin:0 0 10px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-weight:600;font-size:14px}input,select{font-size:16px}input,label select{display:block;width:100%;margin-top:4px}#share{accent-color:#087966;cursor:pointer;margin:0;padding:0}#unit{max-width:130px}section p,footer{font-size:14px;color:#43616a}.line strong{font-variant-numeric:tabular-nums}aside .line{padding:7px 0;border-bottom:1px solid #42616a}#warn{color:#ffceac}#units,footer{margin-top:15px}#converted{padding:11px;background:#eaf6f1;margin-top:12px;border-radius:8px}#explain{font-size:14px;margin-bottom:0}details{margin-top:14px}pre{white-space:pre-wrap}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ee9a65} [hidden]{display:none!important}
+@media(max-width:760px){article{grid-template-columns:1fr}section,aside{padding:14px}main{margin:15px auto}svg{max-height:240px}header b{font-size:16px}header select{max-width:105px}nav button{font-size:13px;padding:7px}h1{font-size:25px}}
+@media print{nav,button,a,details,#units,header select,#share{display:none!important}body,aside,header{background:white;color:black}article{grid-template-columns:1fr 1fr}#score,aside small,header span{color:black}main{width:100%}section,aside{padding:12px}*{print-color-adjust:exact}svg{max-height:260px}input,select{appearance:none;border:none;padding:0;min-height:24px}body{font-size:13px}}
+</style>
+<header><b>BhuMap <span>OpenGeo</span></b><select id="lang" aria-label="Language"><option value="0">English</option><option value="1">हिन्दी</option><option value="2">ଓଡ଼ିଆ</option></select></header>
+<main><small>BHUBANESWAR / ODISHA · 2.1 RC1</small><h1 data-i="0"></h1><p data-i="1"></p>
+<nav><button data-i="2"></button><button data-i="3"></button><button data-i="4"></button></nav>
+<article><aside><small data-i="5"></small><div id="score" aria-live="polite"></div><div id="warn" role="alert" hidden data-i="6"></div>
+<div id="result"><svg id="plan" viewBox="0 0 360 250" role="img"></svg>
+<div class="line"><span data-i="7"></span><strong id="before"></strong></div>
+<div class="line"><span data-i="8"></span><strong id="after"></strong></div>
+<div class="line"><span data-i="9"></span><strong id="corner"></strong></div>
+<p id="explain"></p></div></aside>
+<section><div class="line"><h2 data-i="10"></h2><select id="unit" aria-label="Area unit"></select></div>
+<div class="fields" id="inputs"></div>
+<label><span data-i="16"></span> · <output id="pct"></output><input type="range" id="share" min="0" max="100" step="1" value="50"></label>
+<p data-i="17"></p><div class="line"><button id="pdf" class="primary" data-i="18"></button><a id="save" download="BhuMap-Impact-2.1.html" data-i="19"></a></div><p data-i="20"></p></section></article>
+<section id="units"><h2 data-i="21"></h2><div class="fields"><label><span data-i="22"></span><input id="amount" type="number" min="0" max="10000000" value="5" step="any"></label><label><span data-i="23"></span><select id="from"></select></label></div><div id="converted" aria-live="polite"></div></section>
+<footer><b data-i="24"></b><p data-i="25"></p><details><summary>MIT licence · BhuMap AI</summary><pre>MIT License
+
+Copyright (c) 2026 BhuMap AI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></footer></main>
+<script>
+const factors={sqft:1,decimal:435.6,acre:43560,m2:1/0.09290304}
+function convertArea(value,from,to){
+ if(!Object.hasOwn(factors,from)||!Object.hasOwn(factors,to)||!Number.isFinite(value)||value<0)throw RangeError('Invalid area or unit')
+ const result=value*factors[from]/factors[to]
+ if(!Number.isFinite(result))throw RangeError('Area out of range')
+ return result
+}
+function roadImpact({frontage,depth,current,proposed,share,side=0}){
+ const values=[frontage,depth,current,proposed,share,side]
+ if(!values.every(n=>Number.isFinite(n)&&n>=0&&n<=10000)||frontage<1||depth<1||share>100||current>proposed)throw RangeError('Invalid dimensions, road widths or share')
+ const frontStrip=Math.min(depth,(proposed-current)*share/100)
+ const sideStrip=Math.min(frontage,side)
+ const total=frontage*depth
+ const corner=frontStrip*sideStrip
+ const covered=Math.min(total,frontStrip*frontage+sideStrip*(depth-frontStrip))
+ return {total,frontStrip,sideStrip,corner,covered,outside:total-covered,percent:100*covered/total}
+}
+
+const $=id=>document.getElementById(id)
+const words=[
+'What if the road gets wider?|सड़क चौड़ी हुई तो कितना असर होगा?|ରାସ୍ତା ଚଉଡ଼ା ହେଲେ କେତେ ଜମି ପ୍ରଭାବିତ ହେବ?',
+'Drawn from your numbers. Orange shows the part inside the extra road width.|आपके माप के अनुसार नारंगी हिस्सा सड़क के विस्तार में आता है।|ଆପଣଙ୍କ ମାପ ଅନୁସାରେ କମଳା ରଙ୍ଗର ଅଂଶ ରାସ୍ତା ସମ୍ପ୍ରସାରଣରେ ପଡ଼େ।',
+'60 → 80 ft · Both sides|60 → 80 ft · दोनों ओर|60 → 80 ft · ଉଭୟ ପଟ',
+'Corner plot|कोने का प्लॉट|କୋଣ ପ୍ଲଟ୍',
+'One side only|एक ही ओर|ଗୋଟିଏ ପଟ',
+'ESTIMATED OVERLAP|अनुमानित असर|ଆନୁମାନିକ ପ୍ରଭାବ',
+'Check the dimensions. Use 1–10,000 ft for plot sides and 0–10,000 ft for roads. Proposed width must be at least the current width.|प्लॉट की भुजाएँ 1–10,000 ft और सड़क 0–10,000 ft रखें। नई चौड़ाई पुरानी से कम नहीं हो सकती।|ପ୍ଲଟ୍ ମାପ 1–10,000 ft ଓ ରାସ୍ତା 0–10,000 ft ରଖନ୍ତୁ। ନୂଆ ଓସାର ପୁରୁଣାଠାରୁ କମ୍ ହେବ ନାହିଁ।',
+'Original plot|कुल क्षेत्रफल|ମୋଟ କ୍ଷେତ୍ରଫଳ','Outside the strips|विस्तार के बाहर|ସମ୍ପ୍ରସାରଣ ବାହାରେ','Corner counted once|कोना एक बार गिना|କୋଣ ଥରେ ଗଣାଯାଇଛି',
+'Your scenario|अपना उदाहरण|ଆପଣଙ୍କ ଉଦାହରଣ',
+'Frontage (ft)|सामने की चौड़ाई (ft)|ସାମ୍ନା ଓସାର (ft)','Depth (ft)|गहराई (ft)|ଗଭୀରତା (ft)','Road now (ft)|मौजूदा सड़क (ft)|ବର୍ତ୍ତମାନ ରାସ୍ତା (ft)','Proposed (ft)|प्रस्तावित सड़क (ft)|ପ୍ରସ୍ତାବିତ ରାସ୍ତା (ft)','Left strip (ft)|बाईं पट्टी (ft)|ବାମ ପଟ ପଟି (ft)',
+'Share of added front width on this side|बढ़ी चौड़ाई का इस ओर हिस्सा|ବଢ଼ିଥିବା ଓସାରରୁ ଏପଟର ଅଂଶ',
+'50% splits the increase equally. Enter only the extra width entering from the left. Use 0 for a single road.|50% पर विस्तार बराबर बँटता है। बाईं ओर से प्लॉट में आने वाली अतिरिक्त चौड़ाई ही भरें। एक सड़क के लिए 0 रखें।|50% ରେ ବୃଦ୍ଧି ସମାନ ଭାଗ ହୁଏ। ବାମରୁ ପ୍ଲଟ୍ ଭିତରକୁ ଆସୁଥିବା ଅତିରିକ୍ତ ଓସାର ଦିଅନ୍ତୁ। ଗୋଟିଏ ରାସ୍ତା ପାଇଁ 0 ରଖନ୍ତୁ।',
+'Print / Save PDF|प्रिंट / PDF|ପ୍ରିଣ୍ଟ / PDF','Save offline|ऑफलाइन सेव करें|ଅଫଲାଇନ୍ ସେଭ୍',
+'Offline copy opens with the sample. Print to keep your numbers.|ऑफलाइन कॉपी में उदाहरण खुलेगा। अपने माप के लिए प्रिंट करें।|ଅଫଲାଇନ୍ କପିରେ ଉଦାହରଣ ଖୋଲିବ। ନିଜ ମାପ ପାଇଁ ପ୍ରିଣ୍ଟ କରନ୍ତୁ।',
+'Land unit converter|भूमि इकाई बदलें|ଜମି ଏକକ ପରିବର୍ତ୍ତନ','Area|क्षेत्रफल|କ୍ଷେତ୍ରଫଳ','Unit|इकाई|ଏକକ',
+'Fictional scenarios only|केवल काल्पनिक उदाहरण|କେବଳ କାଳ୍ପନିକ ଉଦାହରଣ',
+'Assumes a rectangle touching the road. Strips stop at plot edges. No official BDA alignment, survey, acquisition decision or building permission is checked.|माना है कि आयताकार प्लॉट सड़क से लगा है। माप प्लॉट की सीमा तक है। BDA योजना, सर्वे, अधिग्रहण या निर्माण अनुमति की जाँच नहीं होती।|ଆୟତାକାର ପ୍ଲଟ୍ ରାସ୍ତାକୁ ଲାଗିଛି ବୋଲି ଧରାଯାଇଛି। ମାପ ପ୍ଲଟ୍ ସୀମା ପର୍ଯ୍ୟନ୍ତ। BDA ଯୋଜନା, ସର୍ଭେ, ଅଧିଗ୍ରହଣ କିମ୍ବା ନିର୍ମାଣ ଅନୁମତି ଯାଞ୍ଚ ହୁଏ ନାହିଁ।',
+'Front road|सामने की सड़क|ସାମ୍ନା ରାସ୍ତା','Front strip|सामने की पट्टी|ସାମ୍ନା ପଟି','Enter 0 to 10,000,000|0 से 10,000,000 भरें|0 ରୁ 10,000,000 ଦିଅନ୍ତୁ']
+const source='<!doctype html>'+document.documentElement.outerHTML
+const t=i=>words[i].split('|')[+$('lang').value]
+const ids=['frontage','depth','current','proposed','side','share']
+const units={sqft:'sq ft',decimal:'Decimal',acre:'Acre',m2:'m²'}
+for(const id of ['unit','from'])for(const [k,v] of Object.entries(units))$(id).add(new Option(v,k))
+$('from').value='decimal'
+$('inputs').innerHTML=ids.slice(0,5).map((id,i)=>'<label><span data-i="'+(11+i)+'"></span><input id="'+id+'" type="number" step="any" min="'+(i<2?1:0)+'" max="10000" required></label>').join('')
+const buttons=[...document.querySelectorAll('nav button')]
+const samples=[[40,60,60,80,0,50],[40,60,60,80,5,50],[40,60,60,80,0,100]]
+function preset(i){ids.forEach((id,k)=>$(id).value=samples[i][k]);draw()}
+buttons.forEach((b,i)=>b.onclick=()=>preset(i))
+const fmt=n=>n.toLocaleString('en-IN',{maximumFractionDigits:4})
+function draw(){
+ const values=ids.map(id=>$(id).valueAsNumber)
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',values.every((v,k)=>v===samples[i][k])))
+ const [w,d,a,b,side,share]=values
+ $('pct').textContent=share+'%'
+ let r
+ try{r=roadImpact({frontage:w,depth:d,current:a,proposed:b,side,share})}catch{}
+ $('warn').hidden=!!r;$('result').hidden=$('pdf').disabled=!r
+ if(!r){$('score').textContent='—';return}
+ const u=$('unit').value,area=n=>fmt(convertArea(n,'sqft',u))+' '+units[u]
+ $('score').textContent=area(r.covered)+' · '+fmt(r.percent)+'%'
+ $('before').textContent=area(r.total);$('after').textContent=area(r.outside);$('corner').textContent=area(r.corner)
+ const k=Math.min(254/w,174/d),W=w*k,D=d*k,X=189-W/2,Y=194-D,S=r.sideStrip*k,F=r.frontStrip*k
+ const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>'
+ const label=(x,y,s,color='#183942')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="12" fill="'+color+'">'+s+'</text>'
+ $('plan').innerHTML=rect(0,194,360,56,'#43616b')+'<path d="M0 207h360" stroke="white" stroke-dasharray="14 9"/>'+label(180,234,t(26),'white')+(side?rect(X-22,0,22,194,'#43616b'):'')+rect(X,Y,W,D,'#8ad6bd')+rect(X,194-F,W,F,'#ffac72')+rect(X,Y,S,D-F,'#ffac72')+rect(X,194-F,S,F,'#d66a3a')+'<rect x="'+X+'" y="'+Y+'" width="'+W+'" height="'+D+'" stroke="#173a43" fill="none"/>'+label(189,Y-6,fmt(w)+' ft')+'<g transform="translate('+(X+W+16)+' '+(Y+D/2)+') rotate(-90)">'+label(0,0,fmt(d)+' ft')+'</g>'
+ $('explain').textContent=t(27)+' '+fmt(r.frontStrip)+' ft · '+t(15)+' '+fmt(r.sideStrip)
+ $('plan').setAttribute('aria-label',$('explain').textContent)
+}
+function convert(){const n=$('amount').valueAsNumber;$('converted').textContent=n>=0&&n<=1e7?Object.keys(units).map(u=>fmt(convertArea(n,$('from').value,u))+' '+units[u]).join('  =  '):t(28)}
+function refresh(){document.documentElement.lang=['en','hi','or'][+$('lang').value];document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(+el.dataset.i));draw();convert()}
+document.addEventListener('input',refresh);$('lang').onchange=refresh
+$('pdf').onclick=()=>window.print()
+$('save').href=URL.createObjectURL(new Blob([source],{type:'text/html'}))
+preset(0);refresh()
+</script></html>
