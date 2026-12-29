@@ -2,11 +2,17 @@
 
 **How much of your plot falls inside a road outline?**
 
-[Open Plot Studio 2.0.0](https://sushil4488.github.io/bhumap-opengeo/) · [Share test feedback](https://github.com/Sushil4488/bhumap-opengeo/issues/new?title=Plot%20Studio%20feedback&body=Use%20fictional%20samples%20only.%20Omit%20private%20details%20and%20real%20locations.%0A%0ADevice%20and%20browser%20%E2%80%93%20%0ALanguage%20%E2%80%93%20%0AExample%20%E2%80%93%20%0AWhat%20I%20tried%20%E2%80%93%20%0AWhat%20I%20expected%20%E2%80%93%20%0AWhat%20happened%20%E2%80%93%20%0AWhat%20was%20confusing%20%E2%80%93%20) · [Node.js guide](#compare-two-geojson-files-in-nodejs) · [Test notes](QA.md)
+[Open Plot Studio 2.1.0](https://sushil4488.github.io/bhumap-opengeo/) · [Share test feedback](https://github.com/Sushil4488/bhumap-opengeo/issues/new?title=Plot%20Studio%20feedback&body=Use%20fictional%20samples%20only.%20Omit%20private%20details%20and%20real%20locations.%0A%0ADevice%20and%20browser%20%E2%80%93%20%0ALanguage%20%E2%80%93%20%0AExample%20%E2%80%93%20%0AWhat%20I%20tried%20%E2%80%93%20%0AWhat%20I%20expected%20%E2%80%93%20%0AWhat%20happened%20%E2%80%93%20%0AWhat%20was%20confusing%20%E2%80%93%20) · [Node.js guide](#compare-two-geojson-files-in-nodejs) · [Test notes](QA.md)
 
 Draw a plot and a road, see their overlap in 2D or 3D, and save a one-page English PDF. Works offline after downloading [docs/index.html](docs/index.html). English, हिन्दी and ଓଡ଼ିଆ controls. No sign-in or API key.
 
 [![Two fictional outlines with one third overlap, shown in the 3D viewer](docs/plot-beta.png)](https://sushil4488.github.io/bhumap-opengeo/)
+
+### Road widening calculator · [Open in a browser](https://sushil4488.github.io/bhumap-opengeo/impact.html)
+
+Try the **60 → 80 ft** example. With a 40 ft frontage, a 60 ft depth and half the widening on your side, the front strip covers 400 sq ft. The corner preset adds a 5 ft side strip. Its 50 sq ft intersection counts once, so the total is 650 sq ft. The 600 sq ft preset in Draw a site uses a different strip.
+
+Change the share to model a different alignment. The coloured strips assume a rectangular plot directly against the roads. The street symbols are illustrative. Use Print / Save PDF for your figures or Save offline for a fresh copy. This tool does not determine an official alignment, acquisition or permitted building area.
 
 ### Three questions to try
 
@@ -74,6 +80,19 @@ console.log(r.percentOfPlot.toFixed(2), r.coveredM2.toFixed(2), r.warnings)
 The shifted L retains its area but shares about two thirds of the original plot. The result includes plot, covered and outside areas in square metres. Both outlines use one origin so their relative positions are preserved. Passing two separately centred arrays from `inspect()` directly to `coverage()` would lose that separation.
 
 Use one closed 2D WGS84 Polygon per file, longitude first, without holes. The command accepts up to 1 MB per file, 500 corners per polygon and a 2 km combined diagonal. Invalid input exits with a nonzero status. Estimates depend on your outlines and cannot establish a legal boundary or a road approval.
+
+## Portable npm package · 2.1.0
+
+From the repository root with Node 22+ and npm on Linux or macOS, run `node scripts/package-impact.mjs`. It builds a separate tarball, installs it offline in a temporary folder and checks 505 road scenarios and the geometry API. Use `npm install ./bhumap-opengeo-2.1.0.tgz` from the folder containing your downloaded tarball. The root manifest stays private.
+
+~~~js
+import { roadImpact, convertArea } from 'bhumap-opengeo'
+const result = roadImpact({ frontage:40, depth:60, current:60, proposed:80, share:50, side:5 })
+console.log(result.covered, result.outside) // 650, 1750 sq ft
+console.log(convertArea(5, 'decimal', 'sqft')) // 2178
+~~~
+
+Run `python scripts/test-impact.py` with Playwright and Chromium for browser checks on the calculator.
 
 ## Developer guide
 
