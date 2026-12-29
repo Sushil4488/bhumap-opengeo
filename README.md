@@ -2,11 +2,21 @@
 
 **How much of your plot falls inside a road outline?**
 
-[Open Plot Studio 2.0.0](https://sushil4488.github.io/bhumap-opengeo/) · [Give feedback](https://github.com/Sushil4488/bhumap-opengeo/issues/new) · [Test notes](QA.md)
+[Open Plot Studio 2.0.0](https://sushil4488.github.io/bhumap-opengeo/) · [Share test feedback](https://github.com/Sushil4488/bhumap-opengeo/issues/new?title=Plot%20Studio%20feedback&body=Use%20fictional%20samples%20only.%20Omit%20private%20details%20and%20real%20locations.%0A%0ADevice%20and%20browser%20%E2%80%93%20%0ALanguage%20%E2%80%93%20%0AExample%20%E2%80%93%20%0AWhat%20I%20tried%20%E2%80%93%20%0AWhat%20I%20expected%20%E2%80%93%20%0AWhat%20happened%20%E2%80%93%20%0AWhat%20was%20confusing%20%E2%80%93%20) · [Node.js guide](#compare-two-geojson-files-in-nodejs) · [Test notes](QA.md)
 
 Draw a plot and a road, see their overlap in 2D or 3D, and save a one-page English PDF. Works offline after downloading [docs/index.html](docs/index.html). English, हिन्दी and ଓଡ଼ିଆ controls. No sign-in or API key.
 
 [![Two fictional outlines with one third overlap, shown in the 3D viewer](docs/plot-beta.png)](https://sushil4488.github.io/bhumap-opengeo/)
+
+### Three questions to try
+
+| Question | Open this example | Expected result |
+|---|---|---|
+| How much land would a wider road cover? | Draw a site | 600 of 2,400 sq ft overlap. 1,800 sq ft lie outside the road. |
+| Can two plots have equal areas and different boundaries? | More tools → Compare boundaries → Shifted plot | Only 60% of A lies inside B. |
+| What happens at a bend in a plot? | Import the L-shaped plot and road below | About 33.33% of the plot overlaps the road. |
+
+These examples use fictional outlines. The user supplies the road and plot. The app does not look up official road proposals.
 
 ### Try it in a minute
 
@@ -24,6 +34,10 @@ You supply both boundaries. The percentage uses the plot area as denominator. Re
 - Draw the full road width. Select a layer before exporting. File properties and styling are discarded. Download your work before reloading.
 - Contains modified Copernicus Sentinel data (2026) via Element 84 Earth Search, S2B_45QUC_20261212_0_L2A, 12 December 2026. Approximate 20 m imagery is for context. MIT covers code. Imagery retains its attribution.
 
+### Test on your phone
+
+Choose your language, open **Try example**, then find the overlap percentage and save the PDF. Can you explain which outline the percentage refers to? [Share what was clear or confusing](https://github.com/Sushil4488/bhumap-opengeo/issues/new?title=Plot%20Studio%20feedback&body=Use%20fictional%20samples%20only.%20Omit%20private%20details%20and%20real%20locations.%0A%0ADevice%20and%20browser%20%E2%80%93%20%0ALanguage%20%E2%80%93%20%0AExample%20%E2%80%93%20%0AWhat%20I%20tried%20%E2%80%93%20%0AWhat%20I%20expected%20%E2%80%93%20%0AWhat%20happened%20%E2%80%93%20%0AWhat%20was%20confusing%20%E2%80%93%20). GitHub issues are public.
+
 ### Report a problem
 
 Try the examples on your phone. In a [GitHub issue](https://github.com/Sushil4488/bhumap-opengeo/issues/new), tell us your device, browser, language, steps, expected result and what happened. Only share fictional examples. Public issues should contain no personal records, real coordinates or identifying screenshots.
@@ -33,6 +47,33 @@ Try the examples on your phone. In a [GitHub issue](https://github.com/Sushil448
 Expand **More tools** for the independent comparison. Try **Shifted plot**. Two equal-area plots share only 60% of A. This view has its own inputs and a 500-corner, 1 MB per-file limit. It estimates coverage using signed triangle intersections.
 
 
+
+## Compare two GeoJSON files in Node.js
+
+[Download the main branch](https://github.com/Sushil4488/bhumap-opengeo/archive/refs/heads/main.zip) and extract it. From the project root with Node 22+, run the [offline report](examples/plot-report.mjs). It uses the built library included here. No API key or package installation is needed.
+
+~~~sh
+node examples/plot-report.mjs
+node examples/plot-report.mjs docs/plot.geojson docs/plot.geojson
+~~~
+
+The first command runs seven checks and prints a fictional road example with approximately **25%** coverage. The second checks a file against itself and returns **100%**. Replace the second path with a different GeoJSON polygon to compare two outlines. The first file is always the denominator.
+
+To call it from your own .mjs file in the project root, pass parsed GeoJSON objects.
+
+~~~js
+import { plotReport } from './examples/plot-report.mjs'
+import { readFileSync } from 'node:fs'
+const plot = JSON.parse(readFileSync('docs/plot.geojson', 'utf8'))
+const layer = JSON.parse(JSON.stringify(plot))
+for (const p of layer.coordinates[0]) p[0] += 0.0001
+const r = plotReport(plot, layer)
+console.log(r.percentOfPlot.toFixed(2), r.coveredM2.toFixed(2), r.warnings)
+~~~
+
+The shifted L retains its area but shares about two thirds of the original plot. The result includes plot, covered and outside areas in square metres. Both outlines use one origin so their relative positions are preserved. Passing two separately centred arrays from `inspect()` directly to `coverage()` would lose that separation.
+
+Use one closed 2D WGS84 Polygon per file, longitude first, without holes. The command accepts up to 1 MB per file, 500 corners per polygon and a 2 km combined diagonal. Invalid input exits with a nonzero status. Estimates depend on your outlines and cannot establish a legal boundary or a road approval.
 
 ## Developer guide
 
@@ -83,4 +124,3 @@ Copyright (c) 2026 BhuMap AI. See [MIT licence](LICENSE). To contribute, provide
 ## Browser regression checks
 
 Use Python 3.12 and Playwright 1.62.0. Install with python -m pip install playwright==1.62.0 and python -m playwright install chromium, then run python tests/browser.py. An existing Chromium path can be supplied through CHROMIUM. The hosted workflow covers Node tests and build reproducibility only.
-
