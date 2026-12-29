@@ -1,38 +1,44 @@
 # BhuMap OpenGeo
 
-**What if the road gets wider?** · [Launch Plot Studio](https://sushil4488.github.io/bhumap-opengeo/)
+**How much of your plot falls inside a road outline?**
 
-[![Illustrative road extension on a 40 by 60 ft site](docs/studio.png)](https://sushil4488.github.io/bhumap-opengeo/)
+[Open Plot Studio 2.0 RC2 · public beta](https://sushil4488.github.io/bhumap-opengeo/) · [Give feedback](https://github.com/Sushil4488/bhumap-opengeo/issues/new) · [Test notes](QA.md)
 
-Drag the building to rotate the view, or tap Rotate. Use the language menu for English, Hindi or Odia. Switch to 2D to inspect the footprint.
+Draw a plot and a road, see their overlap in 2D or 3D, and save a one-page English PDF. Works offline after downloading [docs/index.html](docs/index.html). English, हिन्दी and ଓଡ଼ିଆ controls. No sign-in or API key.
 
-Open the demo or download `docs/index.html` and open it offline. Move the orange handle to 15 ft. On this fictional rectangular site the strip covers 600 sq ft including 140 sq ft of the house footprint. Switch between the schematic plan and isometric view. The assumed 10 ft gap is illustrative. No official map, setback rule or approval is implied.
+[![Two fictional outlines with one third overlap, shown in the 3D viewer](docs/plot-beta.png)](https://sushil4488.github.io/bhumap-opengeo/)
 
-**Two plots can have the same area and still cover different ground.**
+### Try it in a minute
 
-[Try the interactive comparison](https://sushil4488.github.io/bhumap-opengeo/) · [View source](docs/index.html)
+1. Choose **Draw a site** for a 40 × 60 ft example. The road covers 600 of 2,400 sq ft. The 140 sq ft of house footprint is already included.
+2. Move a road corner. Choose **View in 3D** and rotate the model or save the PDF.
+3. Choose **Satellite map → Start empty** for a separate drawing. Import [the sample plot](docs/plot.geojson) and [the sample road](docs/road.kml) with the two upload buttons. About one third of the L-shaped plot should overlap.
 
-[![Synthetic comparison of two equal-area plots with 60 percent overlap](docs/compare.png)](https://sushil4488.github.io/bhumap-opengeo/)
+[![Local grid with editable plot, house and road](docs/grid-beta.png)](https://sushil4488.github.io/bhumap-opengeo/)
 
-Choose **Shifted plot**. Both outlines have the same area, but only 60% of A lies inside B. Choose **Smaller plot** to see 75% coverage. The denominator is always A.
+### What the map can tell you
 
-The browser estimates coverage in a local longitude/latitude plane using signed triangle intersections. Shared square metres use that fraction times the estimated area of A. Use small nearby simple polygons only. Rounding can hide tiny differences. This cannot determine title, encroachment or survey boundaries.
+You supply both boundaries. The percentage uses the plot area as denominator. Results are approximate. The satellite map covers a crop around Bhubaneswar. It cannot identify property lines, approved roads, title or compensation. Heights are illustrative. The separate 3D example uses a fixed rectangular site.
 
-For developers, run `node tests/overlap.mjs` for the comparison examples. The browser extension is separate from the TypeScript 1.0.0 API.
+- Import one closed WGS84 polygon per file, no holes, up to 100 corners and 500 KB per layer. Keep both outlines within a 2 km combined diagonal. File order is longitude then latitude. The typed map field takes latitude then longitude.
+- Draw the full road width. Select a layer before exporting. File properties and styling are discarded. Download your work before reloading.
+- Contains modified Copernicus Sentinel data (2026) via Element 84 Earth Search, S2B_45QUC_20261212_0_L2A, 12 December 2026. Approximate 20 m imagery is for context. MIT covers code. Imagery retains its attribution.
+
+### Help test the beta
+
+Try the examples on your phone. In a [GitHub issue](https://github.com/Sushil4488/bhumap-opengeo/issues/new), tell us your device, browser, language, steps, expected result and what happened. Only share fictional examples. Public issues should contain no personal records, real coordinates or identifying screenshots.
+
+### Compare two GeoJSON files
+
+Expand **More tools** for the independent comparison. Try **Shifted plot**. Two equal-area plots share only 60% of A. This view has its own inputs and a 500-corner, 1 MB per-file limit. It estimates coverage using signed triangle intersections.
+
+
 
 ## Developer guide
 
 **1.0.0 · MIT · Node 22+ · TypeScript**
 
 Check plot geometry and planning records locally. Six functions work with supplied data. No runtime package dependencies. All examples are fictional.
-
-## Interactive demo 1.7
-
-[Open the boundary tools](https://sushil4488.github.io/bhumap-opengeo/) or open docs/index.html offline. The TypeScript package remains at 1.0.0.
-
-Choose **English → Compare boundaries → Shifted plot**. The two examples have equal area but different outlines. Orange marks A only, teal marks B only and dark blue marks both. **Smaller plot** shows a 25% decrease. The report uses B minus A and divides by A for percentage change. The overlay does not measure disputed land.
-
-For a file test, resize a fictional plot on the Map tab and save GeoJSON. Open it under GeoJSON to validate it. Use one small, closed WGS84 polygon per file with no holes, longitude first, 3–500 corners and at most 1 MB. Results are approximate. Processing is local. Reports may expose filenames. Use synthetic inputs for public bug reports.
 
 ## Original browser demo
 
@@ -68,7 +74,7 @@ Expect a 3 m difference and a draft warning. Construction and current legal effe
 
 Use [type declarations](dist/core.d.ts) for input shapes. No boundary certification, authentication, official directory or real land records included. Review [trial tasks](PILOT.md) before testing.
 
-## Rebuild
+## Rebuild the TypeScript core
 Use npm ci --ignore-scripts then npm run verify. Run npm run preflight only in a Git checkout. Run `python tests/studio.py` with Playwright and Chromium to check the offline studio.
 
 ## Status
@@ -77,3 +83,4 @@ Copyright (c) 2026 BhuMap AI. See [MIT licence](LICENSE). To contribute, provide
 ## Browser regression checks
 
 Use Python 3.12 and Playwright 1.62.0. Install with python -m pip install playwright==1.62.0 and python -m playwright install chromium, then run python tests/browser.py. An existing Chromium path can be supplied through CHROMIUM. The hosted workflow covers Node tests and build reproducibility only.
+
