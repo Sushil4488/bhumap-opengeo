@@ -1,6 +1,8 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-f0vGR6g0SrrMt3svavE+Lg4Fv5N+x5GekoCgQcIugWM='; base-uri 'none'; form-action 'none'">
-<title>BhuMap OpenGeo · Plot Studio · 2.0 RC2</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-yJqc/kdhXX2gup3HBKHumrkY2Xyyu1lkG000OymIkj8='; base-uri 'none'; form-action 'none'">
+<title>BhuMap OpenGeo · Plot Studio · 2.0.0</title>
 <style>
+#keys19{display:none;font:14px/1.5 system-ui;padding:8px}#c19:focus-visible+#keys19{display:block}body :is(button,input,canvas,select,summary,a):focus-visible{outline:3px solid #994500;outline-offset:2px;box-shadow:0 0 0 2px white}
+
 *{box-sizing:border-box}body{margin:0;background:#f2f5f2;color:#153640;font:16px/1.5 system-ui}
 header{background:#102a37;color:white;display:flex;align-items:center;justify-content:space-between;padding:18px max(4%,calc((100% - 1080px)/2))}header b{font-size:19px}header span{color:#70deca}small{font:bold 11px/1.5 system-ui;letter-spacing:1.2px}
 main{max-width:1080px;width:92%;margin:28px auto}h1{font:normal clamp(32px,5vw,52px) Georgia;margin:8px 0}p{margin:8px 0 18px;color:#43616b}
@@ -80,14 +82,14 @@ body{background:#f7f6ef}#home, #legacy{max-width:680px;width:94%;margin:0 auto;p
 <h1 id=heading19></h1>
 <article><section>
 <div class=flex18 id=tools19><button id=pan19></button><button id=p19></button><button id=r19></button></div>
-<div class=flex18 style="margin-top:8px"><button id=demo19></button><button id=blank21></button></div><p id=source21 style="border-left:3px solid #d38e55;padding-left:9px"></p><button id=showMap20 disabled>3D + PDF</button><p id=hint19></p>
-<canvas id=c19 width=1000 height=780 aria-label="Bhubaneswar satellite map"></canvas>
+<div class=flex18 style="margin-top:8px"><button id=demo19></button><button id=blank21></button></div><p id=source21 aria-live=polite style="border-left:3px solid #d38e55;padding-left:9px"></p><button id=showMap20 disabled>3D + PDF</button><p id=hint19></p>
+<canvas id=c19 tabindex="0" aria-describedby="keys19 coord19" width=1000 height=780 aria-label="Bhubaneswar satellite map"></canvas><div id=keys19></div>
 <div class=flex18><button id=minus19 aria-label="Zoom out">−</button><button id=plus19 aria-label="Zoom in">+</button><button id=fit19></button><button id=undo19></button><button id=clear19></button></div>
 <div class=readout id=fast19 aria-live=polite></div>
-<div class=flex18><input id=ll19 placeholder="20.27, 85.84" aria-label="Latitude, longitude"><button id=go19></button><button id=add19></button></div>
+<div class=flex18><input id=ll19 aria-describedby="help21" placeholder="20.27, 85.84" aria-label="Latitude, longitude"><button id=go19></button><button id=add19></button></div>
 <p id=help21></p><p id=coord19></p>
 </section><section>
-<small id=label19></small><div id=out19></div><div id=stats19></div>
+<small id=label19></small><div id=out19 aria-labelledby="label19"></div><div id=stats19></div>
 <p id=err19 role=status></p>
 <h2 id=files19></h2>
 <div class=flex18><button id=ip19></button><button id=ir19></button></div><input type=file id=f19 hidden accept=".json,.geojson,.kml">
@@ -310,7 +312,7 @@ function pdf(){
  function line(s,x,y,size,color=ink,weight=500,align='left',max=1400){g.fillStyle=color;g.font=weight+' '+size+'px system-ui';g.textAlign=align;g.fillText(s,x,y,max)}
  rect(0,0,1600,2263,paper);rect(0,0,1600,180,ink)
  line('BhuMap OpenGeo',94,110,52,'white',700)
- line('PLOT STUDIO    /    2.0 RC2',1506,105,28,'#8de4cc',700,'right')
+ line('PLOT STUDIO    /    2.0.0',1506,105,28,'#8de4cc',700,'right')
  line(data.sample?'FICTIONAL EXAMPLE':'UNVERIFIED OUTLINES',94,266,29,teal,700)
  line(new Date().toISOString().slice(0,10)+' UTC',1506,266,28,ink,500,'right')
  line('Plot and road overlap',90,370,76,ink,700)
@@ -1088,7 +1090,7 @@ paint()
  function render(){
  const set=(id,...t)=>$(id).textContent=tr(...t),result=calc()
  set('draw18','Draw a site','नक्शा बनाएँ','ନକ୍ସା ଆଙ୍କନ୍ତୁ');set('studio18','3D example','3D उदाहरण','3D ଉଦାହରଣ')
- $('cap18').textContent='OPEN GEO  /  2.0 RC2   ·   '+(example?tr('EXAMPLE','उदाहरण','ଉଦାହରଣ'):tr('SKETCH','स्केच','ନକ୍ସା'))
+ $('cap18').textContent='OPEN GEO  /  2.0.0   ·   '+(example?tr('EXAMPLE','उदाहरण','ଉଦାହରଣ'):tr('SKETCH','स्केच','ନକ୍ସା'))
  set('title18','How much of the plot falls inside the road?','सड़क में कितनी ज़मीन आती है?','ରାସ୍ତା ଭିତରେ କେତେ ଜମି ପଡ଼ୁଛି?')
  Array.from($('layers18').children).forEach((b,i)=>{b.textContent=names()[i]+' · '+polys[i].length;b.style.background=i===layer?colors[i]:'';b.setAttribute('aria-pressed',i===layer)})
  set('tip18','Drag a dot or tap to add a corner. Draw the full road width. The house is optional.','बिंदु खींचें या नया कोना जोड़ने के लिए टैप करें। सड़क की पूरी चौड़ाई बनाएँ। घर वैकल्पिक है।','ବିନ୍ଦୁ ଟାଣନ୍ତୁ ବା ନୂଆ କୋଣ ପାଇଁ ଟ୍ୟାପ୍ କରନ୍ତୁ। ରାସ୍ତାର ସମ୍ପୂର୍ଣ୍ଣ ଓସାର ଆଙ୍କନ୍ତୁ। ଘର ଇଚ୍ଛାଧୀନ।')
@@ -1174,11 +1176,12 @@ function result(){
  if(Math.hypot(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))>2000)return {a,msg:T('Combined extent exceeds 2 km.','सीमा 2 किमी से अधिक।','ସୀମା ୨ କିମିରୁ ଅଧିକ।')}
  try{let f=coverage(...q);return {a,f:f<1e-10?0:f>1-1e-10?1:f}}catch{return {a,msg:'Check geometry.'}}
 }
+let overlapVisible=false
 function paint(){
  g.fillStyle='#203442';g.fillRect(0,0,1000,780)
  for(const t of tiles){let [x,y]=screen([t.x,t.y]),s=t.unit*1000/span;if(t.im.naturalWidth)g.drawImage(t.im,x,y,t.w*s,t.h*s)}
  const paths=polys.map(p=>{let a=new Path2D();p.forEach((v,i)=>a[i?'lineTo':'moveTo'](...screen(xy(v))));if(p.length>=3)a.closePath();return a})
- if(!result().msg){g.save();g.clip(paths[0]);g.fillStyle='#ff6045df';g.fill(paths[1]);g.restore()}
+ if(overlapVisible){g.save();g.clip(paths[0]);g.fillStyle='#ff6045df';g.fill(paths[1]);g.restore()}
  paths.forEach((a,i)=>{g.lineWidth=9;g.strokeStyle='#102735';g.stroke(a);g.lineWidth=5;g.strokeStyle=colors[i];g.stroke(a);g.fillStyle=colors[i]+'39';g.fill(a)
  polys[i].forEach(v=>{g.beginPath();g.arc(...screen(xy(v)),mode===i?12:6,0,2*pi);g.fillStyle=colors[i];g.fill();g.lineWidth=3;g.strokeStyle='#102735';g.stroke()})})
  const mpp=span*40030228.88*Math.cos(ll(center)[1]*rad)/1000,bar=[1,2,5,10,20,50,100,200,500,1000,2000,5000].filter(n=>n/mpp<210).pop()||1
@@ -1195,8 +1198,20 @@ function refresh(){
  $('err19').textContent=''
 
  const set=(k,...t)=>$(k).textContent=T(...t), {a,msg,f}=result()
+ overlapVisible=!msg
+ const accessible={
+ lang17:['Language','भाषा','ଭାଷା'],lng:['Language','भाषा','ଭାଷା'],
+ c19:['Bhubaneswar satellite map','भुवनेश्वर का उपग्रह नक्शा','ଭୁବନେଶ୍ୱର ଉପଗ୍ରହ ମାନଚିତ୍ର'],
+ close20:['Close','बंद करें','ବନ୍ଦ କରନ୍ତୁ'],scene20:['Plot and road model','प्लॉट और सड़क का मॉडल','ପ୍ଲଟ୍ ଓ ରାସ୍ତାର ମଡେଲ୍'],
+ angle20:['Rotation in degrees','घुमाव डिग्री में','ଘୂର୍ଣ୍ଣନ କୋଣ ଡିଗ୍ରୀରେ'],ll19:['Latitude, longitude','अक्षांश, देशांतर','ଅକ୍ଷାଂଶ, ଦ୍ରାଘିମାଂଶ'],
+ minus19:['Zoom out','ज़ूम घटाएँ','ଛୋଟ କରନ୍ତୁ'],plus19:['Zoom in','ज़ूम बढ़ाएँ','ବଡ଼ କରନ୍ତୁ']}
+ for(const [key,words] of Object.entries(accessible)){
+ const label=T(...words)
+ if($(key).getAttribute('aria-label')!==label)$(key).setAttribute('aria-label',label)
+ }
+ $('keys19').textContent=T('Keyboard on map · Arrow keys to pan, + / − to zoom.','नक्शे पर तीर कुंजियों से खिसकाएँ और + / − से ज़ूम करें।','ମାନଚିତ୍ର ଘୁଞ୍ଚାଇବାକୁ ତୀର କୀ ଓ ଜୁମ୍ ପାଇଁ + / − ଦବାନ୍ତୁ।')
  set('map19','Satellite map','सैटेलाइट','ଉପଗ୍ରହ ମାନଚିତ୍ର')
- set('heading19','Draw a plot and a road','प्लॉट और सड़क बनाएँ','ପ୍ଲଟ୍ ଓ ରାସ୍ତା ଆଙ୍କନ୍ତୁ')
+ set('heading19','How much of the plot overlaps the road?','प्लॉट का कितना हिस्सा सड़क में आता है?','ପ୍ଲଟ୍‌ର କେତେ ଅଂଶ ରାସ୍ତାରେ ପଡ଼ୁଛି?')
  set('pan19','Pan','खिसकाएँ','ଘୁଞ୍ଚାନ୍ତୁ')
  ;['pan19','p19','r19'].forEach((id,i)=>{if(i)$(id).textContent=names()[i-1]+' · '+polys[i-1].length;$(id).setAttribute('aria-pressed',mode===i-1)})
  if(mode<0)set('hint19','Drag to move. Choose Plot or Road to draw.','नक्शा खिसकाएँ। बनाने के लिए प्लॉट या सड़क चुनें।','ମାନଚିତ୍ର ଘୁଞ୍ଚାନ୍ତୁ। ପ୍ଲଟ୍ ବା ରାସ୍ତା ବାଛନ୍ତୁ।')
@@ -1207,6 +1222,12 @@ function refresh(){
  set('label19','PLOT INSIDE ROAD','सड़क में प्लॉट','ରାସ୍ତାରେ ପ୍ଲଟ୍')
  const percent=msg?'—':(f&&f<.0001?'<0.01':f<1&&f>.9999?'>99.99':fmt(f*100))+'%'
  $('out19').textContent=percent
+ if(!msg){
+ const prefix=samples.some(Boolean)?T('Example','उदाहरण','ଉଦାହରଣ'):T('Your outlines','आपकी सीमाएँ','ଆପଣଙ୍କ ସୀମା')
+ $('source21').textContent=prefix+' · '+T(percent+' of the plot overlaps the road outline. No official road is loaded.','प्लॉट का '+percent+' हिस्सा सड़क की सीमा में है। यह आधिकारिक सड़क का नक्शा नहीं है।','ପ୍ଲଟ୍‌ର '+percent+' ଅଂଶ ରାସ୍ତା ସୀମାରେ ପଡ଼ୁଛି। ଏହା ସରକାରୀ ରାସ୍ତା ନକ୍ସା ନୁହେଁ।')
+ }else if(!polys.some(p=>p.length)){
+ $('source21').textContent=T('Try the example or draw both outlines. No official road is loaded.','उदाहरण देखें या दोनों सीमाएँ बनाएँ। यहाँ कोई आधिकारिक सड़क नहीं दिखाई गई है।','ଉଦାହରଣ ଦେଖନ୍ତୁ ବା ଉଭୟ ସୀମା ଆଙ୍କନ୍ତୁ। ଏଠାରେ ସରକାରୀ ରାସ୍ତା ନକ୍ସା ନାହିଁ।')
+ }
  const area=a[0]?.area
  openGeo20.bind('showMap20',!msg,()=>{
  const [x,y]=polys[0][0]
@@ -1257,6 +1278,17 @@ $('demo19').onclick=()=>{
 }
 ;['pan19','p19','r19'].forEach((id,i)=>$(id).onclick=()=>{drag=null;mode=i-1;if(mode>=0)active=mode;refresh()})
 const pos=e=>{let r=c.getBoundingClientRect();return [(e.clientX-r.left)*1000/r.width,(e.clientY-r.top)*780/r.height]}
+c.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||drag)return
+ const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+ if(dir){
+ e.preventDefault()
+ const q=center.map((v,i)=>v+dir[i]*span/10)
+ if(inside(ll(q))){center=q;paint()}
+ }else if(['+','=','-'].includes(e.key)){
+ e.preventDefault();$(e.key==='-'?'minus19':'plus19').click()
+ }
+}
 c.onpointerdown=e=>{
  if(drag||e.button!==0)return
  const p=pos(e),ds=polys[active].map(v=>{const [x,y]=screen(xy(v));return Math.hypot(x-p[0],y-p[1])}),d=Math.min(...ds)
