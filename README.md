@@ -2,7 +2,7 @@
 
 **How much of your plot falls inside a road outline?**
 
-[Open Plot Studio 2.0 RC2 · public beta](https://sushil4488.github.io/bhumap-opengeo/) · [Give feedback](https://github.com/Sushil4488/bhumap-opengeo/issues/new) · [Test notes](QA.md)
+[Open Plot Studio 2.0.0](https://sushil4488.github.io/bhumap-opengeo/) · [Give feedback](https://github.com/Sushil4488/bhumap-opengeo/issues/new) · [Test notes](QA.md)
 
 Draw a plot and a road, see their overlap in 2D or 3D, and save a one-page English PDF. Works offline after downloading [docs/index.html](docs/index.html). English, हिन्दी and ଓଡ଼ିଆ controls. No sign-in or API key.
 
@@ -10,7 +10,7 @@ Draw a plot and a road, see their overlap in 2D or 3D, and save a one-page Engli
 
 ### Try it in a minute
 
-1. Choose **Draw a site** for a 40 × 60 ft example. The road covers 600 of 2,400 sq ft. The 140 sq ft of house footprint is already included.
+1. Select **Try example** on the satellite map to see a fictional road cover 25% of a plot. Choose **Draw a site** for a 40 × 60 ft example. The road covers 600 of 2,400 sq ft. The 140 sq ft of house footprint is already included.
 2. Move a road corner. Choose **View in 3D** and rotate the model or save the PDF.
 3. Choose **Satellite map → Start empty** for a separate drawing. Import [the sample plot](docs/plot.geojson) and [the sample road](docs/road.kml) with the two upload buttons. About one third of the L-shaped plot should overlap.
 
@@ -24,7 +24,7 @@ You supply both boundaries. The percentage uses the plot area as denominator. Re
 - Draw the full road width. Select a layer before exporting. File properties and styling are discarded. Download your work before reloading.
 - Contains modified Copernicus Sentinel data (2026) via Element 84 Earth Search, S2B_45QUC_20261212_0_L2A, 12 December 2026. Approximate 20 m imagery is for context. MIT covers code. Imagery retains its attribution.
 
-### Help test the beta
+### Report a problem
 
 Try the examples on your phone. In a [GitHub issue](https://github.com/Sushil4488/bhumap-opengeo/issues/new), tell us your device, browser, language, steps, expected result and what happened. Only share fictional examples. Public issues should contain no personal records, real coordinates or identifying screenshots.
 

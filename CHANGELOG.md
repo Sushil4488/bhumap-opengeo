@@ -1,3 +1,11 @@
+# Plot Studio 2.0.0
+
+- Explain the overlap above the map in English, Hindi and Odia.
+- Add keyboard panning, zoom shortcuts and localized labels for assistive technology.
+- Reuse the overlap result while panning or zooming.
+- Add a first-use test covering three languages and four viewport sizes.
+- The developer package remains at 1.0.0.
+
 # Plot Studio 2.0 RC2 · public beta
 
 - Added a Bhubaneswar satellite view, polygon drawing, and GeoJSON and KML exchange.
