@@ -1,5 +1,5 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-yJqc/kdhXX2gup3HBKHumrkY2Xyyu1lkG000OymIkj8='; base-uri 'none'; form-action 'none'">
-<title>BhuMap OpenGeo · Plot Studio · 2.1.0</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-bVtD8/Dz3yR/H7Y/hRkvhR5PMEHr5uSJh9L6dDslxow='; base-uri 'none'; form-action 'none'">
+<title>BhuMap OpenGeo · Plot Studio · 2.1.1</title>
 <style>
 #keys19{display:none;font:14px/1.5 system-ui;padding:8px}#c19:focus-visible+#keys19{display:block}body :is(button,input,canvas,select,summary,a):focus-visible{outline:3px solid #994500;outline-offset:2px;box-shadow:0 0 0 2px white}
 
@@ -18,7 +18,16 @@ main{max-width:760px;margin:auto;padding:20px 16px}nav{display:grid;grid-templat
 <style>
 body{background:#f7f6ef}#home, #legacy{max-width:680px;width:94%;margin:0 auto;padding:15px 6px}#home{padding-bottom:0}#home button{padding:10px 12px}#home select,#home input{font:inherit;background:white;border:1px solid #c7d5cf;color:#143341;padding:9px;border-radius:9px;min-width:0;width:100%}#home #lng{width:auto;font-size:14px}#home h1{margin:14px 0;font:600 25px/1.35 system-ui}#home p{font-size:15px;margin:9px 0}.spread{display:flex;align-items:center;justify-content:space-between;gap:6px}#modes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}#modes button{font-size:14px;padding:8px 2px}#home section{padding:16px;margin:0;background:white;color:#133744;border:1px solid #d5ded7;box-shadow:0 5px 16px #123b3610}#home small{color:#196857}#home b{font-size:22px}#home svg{display:block;width:100%;border-radius:12px;background:#e6ede1;margin:12px 0}#home .note{background:#fff0da;color:#754116;padding:12px;border-radius:9px}#home .line{padding:12px 0;border-bottom:1px solid #e6ece7}#home .go{background:#123645;color:#fff;width:100%;margin-top:14px}#home .track{height:12px;background:#edf0ed;margin:9px 0 16px;border-radius:4px;overflow:hidden}#home i{display:block;background:#148474;height:100%}#home label{font-weight:600;font-size:14px}#home input{margin-top:6px;font-weight:400}#home .pair{align-items:end}#legacy main{width:100%;padding:0}#legacy summary{color:#15584f}#home .fine{font-size:13px}#home output{font-weight:bold}
 </style>
-<header><b>BhuMap <span>OpenGeo</span></b><select id=lang17 aria-label=Language><option>हिन्दी</option><option selected>English</option><option>ଓଡ଼ିଆ</option></select></header><div class="impactlink"><a href="impact.html">60 → 80 ft · Road impact / सड़क / ରାସ୍ତା →</a></div><style>.impactlink{text-align:center;background:#d4eee6}.impactlink a{display:block;padding:12px 4px;color:#075649;font:600 14px/1.5 system-ui}@media print{.impactlink{display:none}}</style><style>@media print{#extrasTitle{display:none}}#geo19 [hidden]{display:none!important}</style><style>
+<header><b>BhuMap <span>OpenGeo</span></b><select id=lang17 aria-label=Language><option>हिन्दी</option><option selected>English</option><option>ଓଡ଼ିଆ</option></select></header><div class="impactlink"><div><b id="startTitle"></b><span id="startHint"></span></div><div id="homeSizes"><a id="size30" href="impact.html#30">30 × 40 ft</a><a id="size40" href="impact.html#40">40 × 60 ft</a></div></div>
+<style>
+.impactlink{max-width:1072px;margin:14px auto 0;padding:16px 20px;background:#d8eee6;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#startTitle{font-size:18px}#startHint{display:block;font-size:14px;color:#305553;margin-top:3px}
+#homeSizes{display:flex;gap:8px;flex-wrap:wrap}
+.impactlink a{background:#066956;color:white;text-align:center;text-decoration:none;border-radius:9px;padding:12px;font:650 15px/1.4 system-ui;flex:auto}
+.impactlink a:hover{background:#104435}
+@media(max-width:1100px){.impactlink{margin:12px 14px 0;padding:13px}}
+@media(max-width:740px){#homeSizes{width:100%}#tabs18 button,#geo19 button,#sk button{min-height:44px}}
+@media print{.impactlink{display:none}}</style><style>@media print{#extrasTitle{display:none}}#geo19 [hidden]{display:none!important}</style><style>
 #modelDialog{border:none;border-radius:20px;background:#f5f7f2;padding:16px;width:min(740px,96vw);max-width:96vw;max-height:95dvh;color:#102f3c;margin:auto}
 #modelDialog::backdrop{background:#102836cb}
 #modelDialog .bar20{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -197,6 +206,21 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre></details></footer></main></details>
 <script>
+const studioVersion=document.title.split(' · ').pop()
+function showSizes(){
+ const language=document.getElementById('lang17').selectedIndex
+ const copy=[
+ ['सड़क चौड़ी होने का अनुमान लगाएँ','उदाहरण चुनें, फिर अपने माप भरें। यह सरकारी नक्शा नहीं है।','hi'],
+ ['How much of my plot could a wider road affect?','Pick a sample, then edit the measurements. No official road plan is checked.','en'],
+ ['ରାସ୍ତା ଚଉଡ଼ା ହେଲେ ମୋ ପ୍ଲଟ୍‌ରେ କେତେ ପ୍ରଭାବ ପଡ଼ିବ?','ଏକ ଉଦାହରଣ ବାଛି ନିଜ ମାପ ଦିଅନ୍ତୁ। ସରକାରୀ ଯୋଜନା ଯାଞ୍ଚ ହୁଏ ନାହିଁ।','or']
+ ][language]
+ document.getElementById('startTitle').textContent=copy[0]
+ document.getElementById('startHint').textContent=copy[1]
+ for(const size of [30,40])document.getElementById('size'+size).href='impact.html#'+size+'-'+copy[2]
+}
+document.getElementById('lang17').addEventListener('change',showSizes)
+showSizes()
+
 // MIT • BhuMap AI. Inputs are validated closed 2D simple rings.
 // Signed triangles partition each ring algebraically. Clip each pair
 // to a convex intersection before summing the signed contributions.
@@ -312,7 +336,7 @@ function pdf(){
  function line(s,x,y,size,color=ink,weight=500,align='left',max=1400){g.fillStyle=color;g.font=weight+' '+size+'px system-ui';g.textAlign=align;g.fillText(s,x,y,max)}
  rect(0,0,1600,2263,paper);rect(0,0,1600,180,ink)
  line('BhuMap OpenGeo',94,110,52,'white',700)
- line('PLOT STUDIO    /    2.0.0',1506,105,28,'#8de4cc',700,'right')
+ line('PLOT STUDIO    /    '+studioVersion,1506,105,28,'#8de4cc',700,'right')
  line(data.sample?'FICTIONAL EXAMPLE':'UNVERIFIED OUTLINES',94,266,29,teal,700)
  line(new Date().toISOString().slice(0,10)+' UTC',1506,266,28,ink,500,'right')
  line('Plot and road overlap',90,370,76,ink,700)
@@ -1090,7 +1114,7 @@ paint()
  function render(){
  const set=(id,...t)=>$(id).textContent=tr(...t),result=calc()
  set('draw18','Draw a site','नक्शा बनाएँ','ନକ୍ସା ଆଙ୍କନ୍ତୁ');set('studio18','3D example','3D उदाहरण','3D ଉଦାହରଣ')
- $('cap18').textContent='OPEN GEO  /  2.0.0   ·   '+(example?tr('EXAMPLE','उदाहरण','ଉଦାହରଣ'):tr('SKETCH','स्केच','ନକ୍ସା'))
+ $('cap18').textContent='OPEN GEO  /  '+studioVersion+'   ·   '+(example?tr('EXAMPLE','उदाहरण','ଉଦାହରଣ'):tr('SKETCH','स्केच','ନକ୍ସା'))
  set('title18','How much of the plot falls inside the road?','सड़क में कितनी ज़मीन आती है?','ରାସ୍ତା ଭିତରେ କେତେ ଜମି ପଡ଼ୁଛି?')
  Array.from($('layers18').children).forEach((b,i)=>{b.textContent=names()[i]+' · '+polys[i].length;b.style.background=i===layer?colors[i]:'';b.setAttribute('aria-pressed',i===layer)})
  set('tip18','Drag a dot or tap to add a corner. Draw the full road width. The house is optional.','बिंदु खींचें या नया कोना जोड़ने के लिए टैप करें। सड़क की पूरी चौड़ाई बनाएँ। घर वैकल्पिक है।','ବିନ୍ଦୁ ଟାଣନ୍ତୁ ବା ନୂଆ କୋଣ ପାଇଁ ଟ୍ୟାପ୍ କରନ୍ତୁ। ରାସ୍ତାର ସମ୍ପୂର୍ଣ୍ଣ ଓସାର ଆଙ୍କନ୍ତୁ। ଘର ଇଚ୍ଛାଧୀନ।')
