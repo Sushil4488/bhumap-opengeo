@@ -1,5 +1,5 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-bVtD8/Dz3yR/H7Y/hRkvhR5PMEHr5uSJh9L6dDslxow='; base-uri 'none'; form-action 'none'">
-<title>BhuMap OpenGeo · Plot Studio · 2.1.1</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-c5c2+0y8zQl0A+iIQhCnJcvHW/CEYrce5h0+pm8DPqg='; base-uri 'none'; form-action 'none'">
+<title>BhuMap OpenGeo · Plot Studio · 2.1.2</title>
 <style>
 #keys19{display:none;font:14px/1.5 system-ui;padding:8px}#c19:focus-visible+#keys19{display:block}body :is(button,input,canvas,select,summary,a):focus-visible{outline:3px solid #994500;outline-offset:2px;box-shadow:0 0 0 2px white}
 
@@ -216,9 +216,16 @@ function showSizes(){
  ][language]
  document.getElementById('startTitle').textContent=copy[0]
  document.getElementById('startHint').textContent=copy[1]
- for(const size of [30,40])document.getElementById('size'+size).href='impact.html#'+size+'-'+copy[2]
+ for(const size of [30,40])document.getElementById('size'+size).href='impact.html?v='+studioVersion+'#'+size+'-'+copy[2]
 }
-document.getElementById('lang17').addEventListener('change',showSizes)
+// Browser history can restore selects after pageshow without a change event.
+window.addEventListener('pageshow',()=>setTimeout(()=>{
+ const picker=document.getElementById('lang17')
+ if(document.documentElement.lang!==['hi','en','or'][picker.selectedIndex] ||
+    document.getElementById('lng').selectedIndex!==picker.selectedIndex)
+   picker.dispatchEvent(new Event('change'))
+ showSizes()
+},0))
 showSizes()
 
 // MIT • BhuMap AI. Inputs are validated closed 2D simple rings.
@@ -959,6 +966,7 @@ const T=(en,hi,or)=>[hi,en,or][el('lng').selectedIndex]
 const topLang=el('lang17')
 function copy(){
  topLang.selectedIndex=el('lng').selectedIndex
+ showSizes()
  const q=(sel,...words)=>document.querySelector('#lab '+sel).textContent=T(...words)
  q('small','PLOT STUDIO · ILLUSTRATIVE SITE','PLOT STUDIO · काल्पनिक प्लॉट','PLOT STUDIO · କାଳ୍ପନିକ ପ୍ଲଟ୍')
  q('h1','What if the road gets wider?','सड़क चौड़ी हुई तो कितनी ज़मीन आएगी?','ରାସ୍ତା ଚଉଡ଼ା ହେଲେ କେତେ ଜମି ଯିବ?')
@@ -969,7 +977,7 @@ function copy(){
  q('#more16','Compare GeoJSON ↓','GeoJSON मिलाएँ ↓','GeoJSON ତୁଳନା ↓')
  q('footer span','Drag to rotate in 3D. Drag the orange dot to widen the road.','3D में उंगली से घुमाएँ। सड़क बढ़ाने के लिए नारंगी बिंदु खींचें।','3D ରେ ଆଙ୍ଗୁଠିରେ ଘୂରାନ୍ତୁ। ରାସ୍ତା ଚଉଡ଼ା କରିବାକୁ କମଳା ବିନ୍ଦୁ ଟାଣନ୍ତୁ।')
  q('> p','Depth 60 ft · Front gap 10 ft. Orange shows land in the road. Red marks the affected footprint. Fictional layout, not an approved plan.','गहराई 60 फुट · सामने 10 फुट खाली। नारंगी हिस्सा सड़क में है। लाल रंग घर का प्रभावित हिस्सा दिखाता है। यह काल्पनिक नक्शा है।','ଗଭୀରତା ୬୦ ଫୁଟ · ସାମ୍ନାରେ ୧୦ ଫୁଟ ଖାଲି। କମଳା ରଙ୍ଗ ରାସ୍ତାରେ ପଡ଼ୁଥିବା ଜମି ଓ ଲାଲ ରଙ୍ଗ ଘରର ପ୍ରଭାବିତ ଅଂଶ ଦେଖାଏ। ଏହା ଏକ କାଳ୍ପନିକ ନକ୍ସା।')
- const labels=[T('Road extension','सड़क का विस्तार','ରାସ୍ତା ସମ୍ପ୍ରସାରଣ'),T('Plot frontage','प्लॉट की चौड़ाई','ପ୍ଲଟ୍ ଓସାର'),T('Floors','मंज़िलें','ମହଲା')]
+ const labels=[T('Width entering this plot','प्लॉट के अंदर की चौड़ाई','ପ୍ଲଟ୍ ଭିତରକୁ ଆସୁଥିବା ଓସାର'),T('Plot frontage','प्लॉट की चौड़ाई','ପ୍ଲଟ୍ ଓସାର'),T('Floors','मंज़िलें','ମହଲା')]
  document.querySelectorAll('#lab label').forEach((l,i)=>l.firstChild.nodeValue=labels[i]+' ')
 }
 topLang.onchange=()=>{el('lng').selectedIndex=topLang.selectedIndex;el('lng').dispatchEvent(new Event('change'))}
