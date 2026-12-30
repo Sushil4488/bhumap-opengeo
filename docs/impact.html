@@ -1,22 +1,25 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-I1Tsk6hEiD9XNKY3IvuLk+Bvhs6kMONgTE8OTKH41Vs='; base-uri 'none'; form-action 'none'"><title>BhuMap OpenGeo • Plot Impact 2.1.0</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-TXdxy8D1u2SbV/MzJXLbRIa1ssh30wKOSfaHf8sNTVI='; base-uri 'none'; form-action 'none'"><title>BhuMap OpenGeo • Plot Impact 2.1.1</title>
 <style>
 *{box-sizing:border-box}body{background:#f4f5ef;color:#102f37;font:16px/1.45 system-ui;margin:0}header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{background:#102935;color:white;padding:14px max(4%,(100% - 1060px)/2)}header b{font-size:19px}header span{color:#85dfca}main{width:92%;max-width:1060px;margin:26px auto}small{font:bold 11px system-ui;letter-spacing:1.3px;color:#096d61}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:9px 0}p{margin:8px 0 15px}article{display:grid;grid-template-columns:1.24fr 1fr;gap:16px}section,aside{border-radius:17px;padding:20px;background:white;border:1px solid #dae4dc;min-width:0}aside{background:#102f39;color:white}aside small{color:#9debd9}#score{font-size:clamp(25px,4vw,37px);font-weight:bold;color:#ffbf91}svg{width:100%;display:block;margin:10px auto;border-radius:12px;background:#edf2eb;max-height:340px}button,input,select,a{font:inherit;color:inherit;min-height:44px;padding:9px;border:1px solid #cddbd6;background:white;border-radius:9px;min-width:0}button,a{cursor:pointer;font-weight:650;font-size:14px;text-decoration:none}button[aria-pressed=true],.primary{background:#067461;color:white;border-color:#067461}header select{background:#163a44}nav{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}nav button{flex:auto}h2{font-size:19px;margin:0 0 10px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-weight:600;font-size:14px}input,select{font-size:16px}input,label select{display:block;width:100%;margin-top:4px}#share{accent-color:#087966;cursor:pointer;margin:0;padding:0}#unit{max-width:130px}section p,footer{font-size:14px;color:#43616a}.line strong{font-variant-numeric:tabular-nums}aside .line{padding:7px 0;border-bottom:1px solid #42616a}#warn{color:#ffceac}#units,footer{margin-top:15px}#converted{padding:11px;background:#eaf6f1;margin-top:12px;border-radius:8px}#explain{font-size:14px;margin-bottom:0}details{margin-top:14px}pre{white-space:pre-wrap}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ee9a65} [hidden]{display:none!important}
 @media(max-width:760px){article{grid-template-columns:1fr}section,aside{padding:14px}main{margin:15px auto}svg{max-height:240px}header b{font-size:16px}header select{max-width:105px}nav button{font-size:13px;padding:7px}h1{font-size:25px}}
 @media print{nav,button,a,details,#units,header select,#share{display:none!important}body,aside,header{background:white;color:black}article{grid-template-columns:1fr 1fr}#score,aside small,header span{color:black}main{width:100%}section,aside{padding:12px}*{print-color-adjust:exact}svg{max-height:260px}input,select{appearance:none;border:none;padding:0;min-height:24px}body{font-size:13px}}
+ .sizes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sizes b{margin-right:6px}.sizes button{flex:0 1 auto}#math{margin-top:12px;color:#a1ecd5;font-weight:600;font-size:15px}aside,section{overflow-wrap:anywhere}
+@media(max-width:760px){.sizes b{width:100%;font-size:14px}.sizes button,nav button{flex:1;padding:7px 4px}nav{margin:7px 0 12px}nav button{font-size:13px}#score{font-size:23px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.sizes{display:none}#math{color:#143541}}
 </style>
 <header><b>BhuMap <span>OpenGeo</span></b><select id="lang" aria-label="Language"><option value="0">English</option><option value="1">हिन्दी</option><option value="2">ଓଡ଼ିଆ</option></select></header>
-<main><small>BHUBANESWAR / ODISHA · 2.1.0</small><h1 data-i="0"></h1><p data-i="1"></p>
-<nav><button data-i="2"></button><button data-i="3"></button><button data-i="4"></button></nav>
+<main><small>BHUBANESWAR / ODISHA · <span id="version"></span></small><h1 data-i="0"></h1><p data-i="1"></p>
+<div class="sizes"><b id="choose"></b><button id="smallLot">30 × 40 ft</button><button id="largeLot">40 × 60 ft</button></div><nav><button data-i="2"></button><button data-i="3"></button><button data-i="4"></button></nav>
 <article><aside><small data-i="5"></small><div id="score" aria-live="polite"></div><div id="warn" role="alert" hidden data-i="6"></div>
 <div id="result"><svg id="plan" viewBox="0 0 360 250" role="img"></svg>
 <div class="line"><span data-i="7"></span><strong id="before"></strong></div>
 <div class="line"><span data-i="8"></span><strong id="after"></strong></div>
 <div class="line"><span data-i="9"></span><strong id="corner"></strong></div>
-<p id="explain"></p></div></aside>
+<div id="math"></div><p id="explain"></p></div></aside>
 <section><div class="line"><h2 data-i="10"></h2><select id="unit" aria-label="Area unit"></select></div>
 <div class="fields" id="inputs"></div>
 <label><span data-i="16"></span> · <output id="pct"></output><input type="range" id="share" min="0" max="100" step="1" value="50"></label>
-<p data-i="17"></p><div class="line"><button id="pdf" class="primary" data-i="18"></button><a id="save" download="BhuMap-Impact-2.1.html" data-i="19"></a></div><p data-i="20"></p></section></article>
+<p data-i="17"></p><div class="line"><button id="pdf" class="primary" data-i="18"></button><a id="save" download="BhuMap-Impact-2.1.1.html" data-i="19"></a></div><p data-i="20"></p></section></article>
 <section id="units"><h2 data-i="21"></h2><div class="fields"><label><span data-i="22"></span><input id="amount" type="number" min="0" max="10000000" value="5" step="any"></label><label><span data-i="23"></span><select id="from"></select></label></div><div id="converted" aria-live="polite"></div></section>
 <footer><b data-i="24"></b><p data-i="25"></p><details><summary>MIT licence · BhuMap AI</summary><pre>MIT License
 
@@ -87,14 +90,23 @@ for(const id of ['unit','from'])for(const [k,v] of Object.entries(units))$(id).a
 $('from').value='decimal'
 $('inputs').innerHTML=ids.slice(0,5).map((id,i)=>'<label><span data-i="'+(11+i)+'"></span><input id="'+id+'" type="number" step="any" min="'+(i<2?1:0)+'" max="10000" required></label>').join('')
 const buttons=[...document.querySelectorAll('nav button')]
+$('version').textContent=document.title.split(' ').pop()
+const [size,locale]=location.hash.slice(1).split('-')
+$('lang').value=String(Math.max(0,['en','hi','or'].indexOf(locale)))
 const samples=[[40,60,60,80,0,50],[40,60,60,80,5,50],[40,60,60,80,0,100]]
-function preset(i){ids.forEach((id,k)=>$(id).value=samples[i][k]);draw()}
+function chooseLot(w,d){$('frontage').value=w;$('depth').value=d;draw()}
+$('smallLot').onclick=()=>chooseLot(30,40)
+$('largeLot').onclick=()=>chooseLot(40,60)
+function preset(i){if(!['frontage','depth'].every(id=>$(id).validity.valid))chooseLot(40,60);ids.slice(2).forEach((id,k)=>$(id).value=samples[i][k+2]);draw()}
 buttons.forEach((b,i)=>b.onclick=()=>preset(i))
 const fmt=n=>n>0&&n<0.0001?n.toExponential(2):n.toLocaleString('en-IN',{maximumFractionDigits:4})
 function draw(){
  const values=ids.map(id=>$(id).valueAsNumber)
- buttons.forEach((b,i)=>b.setAttribute('aria-pressed',values.every((v,k)=>v===samples[i][k])))
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',values.every((v,k)=>k<2||v===samples[i][k])))
  const [w,d,a,b,side,share]=values
+ $('choose').textContent=['Choose a plot size or enter your own below','प्लॉट का आकार चुनें या नीचे अपना माप भरें','ପ୍ଲଟ୍ ଆକାର ବାଛନ୍ତୁ କିମ୍ବା ତଳେ ନିଜ ମାପ ଦିଅନ୍ତୁ'][+$('lang').value]
+ $('smallLot').setAttribute('aria-pressed',w===30&&d===40)
+ $('largeLot').setAttribute('aria-pressed',w===40&&d===60)
  $('pct').textContent=share+'%'
  let r
  try{r=roadImpact({frontage:w,depth:d,current:a,proposed:b,side,share})}catch{}
@@ -107,6 +119,7 @@ function draw(){
  const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>'
  const label=(x,y,s,color='#183942')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="12" fill="'+color+'">'+s+'</text>'
  $('plan').innerHTML=rect(0,194,360,56,'#43616b')+'<path d="M0 207h360" stroke="white" stroke-dasharray="14 9"/>'+label(180,234,t(26),'white')+(side?rect(X-22,0,22,194,'#43616b'):'')+rect(X,Y,W,D,'#8ad6bd')+rect(X,194-F,W,F,'#ffac72')+rect(X,Y,S,D-F,'#ffac72')+rect(X,194-F,S,F,'#d66a3a')+'<rect x="'+X+'" y="'+Y+'" width="'+W+'" height="'+D+'" stroke="#173a43" fill="none"/>'+label(189,Y-6,fmt(w)+' ft')+'<g transform="translate('+(X+W+16)+' '+(Y+D/2)+') rotate(-90)">'+label(0,0,fmt(d)+' ft')+'</g>'
+ $('math').textContent='('+fmt(b)+' − '+fmt(a)+') ft × '+share+'% = '+fmt((b-a)*share/100)+' ft'
  $('explain').textContent=t(27)+' '+fmt(r.frontStrip)+' ft · '+t(15)+' '+fmt(r.sideStrip)
  $('plan').setAttribute('aria-label',$('explain').textContent)
 }
@@ -115,5 +128,5 @@ function refresh(){document.documentElement.lang=['en','hi','or'][+$('lang').val
 document.addEventListener('input',refresh);$('lang').onchange=refresh
 $('pdf').onclick=()=>window.print()
 $('save').href=URL.createObjectURL(new Blob([source],{type:'text/html'}))
-preset(0);refresh()
+chooseLot(...(size==='30'?[30,40]:[40,60]));preset(0);refresh()
 </script></html>
